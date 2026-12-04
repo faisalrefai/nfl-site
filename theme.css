@@ -81,7 +81,7 @@ body.quarto-dark #TOC .nav-link.active, body.quarto-dark #TOC .nav-link:hover { 
 .navbar-brand img.navbar-logo, .navbar-logo { max-height: 34px; height: 34px; width: auto; }
 
 /* Home page logo */
-.home-logo { display: block; width: 180px; max-width: 50%; height: auto; margin: 0 auto 1.5rem; }
+.home-logo { display: block; width: 360px; max-width: 80%; height: auto; margin: 0 auto 1.5rem; }
 
 /* Post listing on the home page */
 .quarto-listing-category .category.active, .quarto-listing-category .category:hover { color: var(--niners-red); }
