@@ -6,6 +6,8 @@ website:
   title: "NFL Numbers"
   description: "NFL metrics and analysis built on free nflverse play-by-play data."
   navbar:
+    logo: images/49ers-logo.svg
+    logo-alt: "San Francisco 49ers logo"
     left:
       - href: index.qmd
         text: Home
@@ -17,4 +19,5 @@ format:
     theme:
       light: cosmo
       dark: darkly
+    css: theme.css
     toc: true

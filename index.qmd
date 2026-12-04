@@ -9,3 +9,5 @@ listing:
 page-layout: full
 title-block-banner: true
 ---
+
+![](images/49ers-logo.svg){.home-logo fig-alt="San Francisco 49ers logo"}

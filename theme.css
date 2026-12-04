@@ -1,4 +1,4 @@
-/* 49ers red and gold, scoped to this post only */
+/* 49ers red and gold, site-wide */
 :root {
   --niners-red: #AA0000;
   --niners-red-dark: #7A0000;
@@ -69,3 +69,32 @@ body.quarto-dark main a { color: var(--niners-gold); }
 #TOC .nav-link.active, #TOC .nav-link:hover { color: var(--niners-red); border-left-color: var(--niners-red); }
 body.quarto-dark #TOC .nav-link.active, body.quarto-dark #TOC .nav-link:hover { color: var(--niners-gold); border-left-color: var(--niners-gold); }
 #title-block-header .quarto-category a { color: inherit !important; }
+
+/* Navbar */
+.navbar {
+  background: var(--niners-red) !important;
+  border-bottom: 4px solid var(--niners-gold);
+}
+.navbar .navbar-title, .navbar .nav-link, .navbar .quarto-color-scheme-toggle,
+.navbar .aa-DetachedSearchButtonIcon, .navbar .bi { color: #fff !important; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--niners-gold) !important; }
+.navbar-brand img.navbar-logo, .navbar-logo { max-height: 34px; height: 34px; width: auto; }
+
+/* Home page logo */
+.home-logo { display: block; width: 180px; max-width: 50%; height: auto; margin: 0 auto 1.5rem; }
+
+/* Post listing on the home page */
+.quarto-listing-category .category.active, .quarto-listing-category .category:hover { color: var(--niners-red); }
+body.quarto-dark .quarto-listing-category .category.active, body.quarto-dark .quarto-listing-category .category:hover { color: var(--niners-gold); }
+.quarto-post .listing-title a, .quarto-post .listing-title { color: var(--niners-red); }
+body.quarto-dark .quarto-post .listing-title a, body.quarto-dark .quarto-post .listing-title { color: var(--niners-gold); }
+.quarto-post { border-left: 4px solid var(--niners-gold); padding-left: 1rem; }
+
+/* Fixes: navbar icons, listing text colors */
+.navbar .quarto-color-scheme-toggle, .navbar .quarto-color-scheme-toggle .bi::before,
+.navbar #quarto-search .aa-DetachedSearchButton, .navbar #quarto-search .aa-SubmitIcon,
+.navbar #quarto-search svg { color: #fff !important; fill: #fff !important; opacity: 1 !important; }
+.navbar .quarto-color-scheme-toggle .bi::before { filter: brightness(0) invert(1); }
+.quarto-post a, body.quarto-dark .quarto-post a { color: inherit; }
+.quarto-post .listing-title a { color: var(--niners-red); }
+body.quarto-dark .quarto-post .listing-title a { color: var(--niners-gold); }

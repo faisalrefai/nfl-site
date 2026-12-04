@@ -10,3 +10,5 @@ This site publishes NFL metrics and analysis.
 
 - **EPA (Expected Points Added):** how much a play changed the offense's expected points. Positive is good for the offense.
 - **Success rate:** the share of plays with positive EPA.
+
+**Disclaimer:** this is an unofficial fan site and is not affiliated with the San Francisco 49ers or the NFL. The 49ers name and logo are trademarks of their owners.

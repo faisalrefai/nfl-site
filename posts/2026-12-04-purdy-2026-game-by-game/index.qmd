@@ -3,7 +3,6 @@ title: "Brock Purdy's 2026 season, game by game"
 description: "Purdy leads every qualifying NFL quarterback in passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
 date: 2026-12-04
 categories: [49ers, quarterbacks, EPA, QBR]
-css: styles.css
 ---
 
 Through ten starts, Brock Purdy has a **118.2 passer rating**, **9.05 yards per attempt** and **+0.336 EPA per dropback**. Among the 32 qualifying quarterbacks, he ranks first in passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.7% rate is 11th.
