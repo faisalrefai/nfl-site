@@ -106,3 +106,18 @@ cat("NFL pass:", sgn(plays[pass==1, mean(epa)]), " rush:", sgn(plays[rush==1, me
 pr <- plays[, .(p = mean(epa[pass==1]), r = mean(epa[rush==1])), by = defteam][, `:=`(rp = rank(p), rr = rank(r))]
 print(pr[defteam=="SF"])
 print(team[order(r_take)][1:6, .(defteam, takeaways, games, take_pg)])
+
+# ---- 3rd-down conversion % allowed by distance ----
+td3 <- pbp[down == 3 & !is.na(defteam) & two_point_attempt == 0 &
+           (third_down_converted == 1 | third_down_failed == 1)]
+td3[, bucket := cut(ydstogo, c(0, 4, 7, 10, Inf),
+                    labels = c("3rd and short (1-4 yards)", "3rd and medium (5-7 yards)",
+                               "3rd and long (8-10 yards)", "3rd and very long (11+ yards)"))]
+bt <- td3[, .(att = .N, conv = sum(third_down_converted == 1)), by = .(defteam, bucket)][, pct := conv / att]
+bt[, rank := frank(pct, ties.method = "min"), by = bucket]
+bl <- td3[, .(att = .N, conv = sum(third_down_converted == 1)), by = bucket][, pct := conv / att]
+cat("\n3rd down by distance:\n")
+for (b in levels(td3$bucket)) {
+  x <- bt[defteam == "SF" & bucket == b]; l <- bl[bucket == b]
+  cat("|", b, "|", sprintf("%d/%d", x$conv, x$att), "|", pct(x$pct), "|", pct(l$pct), "|", ord(x$rank), "|\n")
+}

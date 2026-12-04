@@ -7,7 +7,7 @@ categories: [49ers, defense, EPA]
 
 Through eleven games, the 49ers defense has allowed **−0.034 EPA per play**, **8th best** in the NFL, against a league average of +0.009. The strengths are clear: they rank **4th against the run** (−0.092 EPA per rush), **7th in red zone TD % allowed** (17 touchdowns on 33 trips) and **5th in takeaways per game** (17 in 11 games).
 
-The weak spots are third downs and the pass rush. Opponents convert **41.9%** of their third downs, 21st in the league. The **6.1% sack rate** ranks 18th, and it comes in bursts: 18 of the 26 sacks came in three games (Miami, and both Seattle games), and four games had none at all. Takeaways are streaky too. Nine of the 17 came in two games, at Seattle and against Las Vegas, and those were also the defense's two best games by EPA. The worst were at Dallas (+0.183) and against Arizona (+0.138).
+The weak spots are third downs and the pass rush. Opponents convert **41.9%** of their third downs, 21st in the league. Most of that damage comes on 3rd and short, where opponents convert 69.4% of the time, the worst rate in the NFL. The **6.1% sack rate** ranks 18th, and it comes in bursts: 18 of the 26 sacks came in three games (Miami, and both Seattle games), and four games had none at all. Takeaways are streaky too. Nine of the 17 came in two games, at Seattle and against Las Vegas, and those were also the defense's two best games by EPA. The worst were at Dallas (+0.183) and against Arizona (+0.138).
 
 ## Game by game
 
@@ -62,10 +62,23 @@ Plot.plot({
 
 Rank 1 is the best defense: the lowest number for everything that's "allowed", and the highest for sack rate and takeaways. The NFL average pools every play and drive in the league and computes the metric once.
 
+## 3rd-down conversion % allowed by distance
+
+| Distance | Converted/attempts | 49ers | NFL average | 49ers' rank (of 32) |
+|:---------|-------------------:|------:|------------:|--------------------:|
+| **All 3rd downs**                  | **62/148** | **41.9%** | **39.0%** | **21st** |
+| 3rd and short (1-4 yards)          | 34/49      | 69.4%     | 57.3%     | 32nd     |
+| 3rd and medium (5-7 yards)         | 15/39      | 38.5%     | 39.6%     | 17th     |
+| 3rd and long (8-10 yards)          | 6/29       | 20.7%     | 27.7%     | 7th      |
+| 3rd and very long (11+ yards)      | 7/31       | 22.6%     | 16.9%     | 26th     |
+
+The defense is at its best on 3rd and long, 7th in the league, and at its worst on 3rd and short, where it's last. Opponents also convert more often than usual on 3rd and 11 or more, though that's only 7 conversions on 31 tries. Rank 1 is the lowest conversion rate allowed.
+
 ## Notes
 
 - Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 12. The 49ers had their bye in Week 8.
 - Plays are opponent pass and run plays, including sacks and scrambles. Two-point tries and plays wiped out by penalties are left out.
+- A 3rd down counts as converted if the offense gained a first down or scored, including through a defensive penalty. Distance is yards to go before the snap.
 - Success rate is the share of plays where the offense gained positive EPA.
 - Sack rate is sacks divided by pass attempts plus sacks.
 - Opponent passer rating uses the official formula: attempts exclude sacks, and yards are passing yards.
