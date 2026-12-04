@@ -98,8 +98,3 @@ body.quarto-dark .quarto-post .listing-title a, body.quarto-dark .quarto-post .l
 .quarto-post a, body.quarto-dark .quarto-post a { color: inherit; }
 .quarto-post .listing-title a { color: var(--niners-red); }
 body.quarto-dark .quarto-post .listing-title a { color: var(--niners-gold); }
-
-/* Keep stat values like "1/3 (33%)" on one line on wider screens */
-@media (min-width: 768px) {
-  main table.table tbody td { white-space: nowrap; }
-}
