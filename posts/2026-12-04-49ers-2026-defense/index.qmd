@@ -11,20 +11,20 @@ The weak spots are third downs and the pass rush. Opponents convert **41.9%** of
 
 ## Game by game
 
-| Week | Opponent | Plays | EPA/play | Success % | Sack % | Opp rating | 3rd down % | Red zone TD | Takeaways |
+| Week | Opponent | Plays | EPA/play | Success % | Sack % | Opp rating | 3rd down % | Red zone TD allowed | Takeaways |
 |:-----|:---------|------:|---------:|----------:|-------:|-----------:|-----------:|------------:|----------:|
-| **Season** | | **681** | **−0.034** | **43.5%** | **6.1%** | **89.8** | **41.9%** | **17/33** | **17** |
-| 1  | @LA  | 56 | −0.164 | 46.4% |  0.0% |  62.8 | 22.2% | 1/3 | 2 |
-| 2  | MIA  | 56 | +0.009 | 39.3% | 14.8% | 103.0 | 46.7% | 0/2 | 0 |
-| 3  | ARI  | 80 | +0.138 | 55.0% |  3.8% | 100.1 | 50.0% | 3/5 | 0 |
-| 4  | DEN  | 64 | +0.050 | 35.9% |  0.0% |  80.9 | 47.1% | 1/1 | 0 |
-| 5  | @SEA | 60 | −0.358 | 30.0% | 14.7% |  64.6 | 25.0% | 2/3 | 4 |
-| 6  | WAS  | 58 | +0.002 | 46.6% |  9.5% | 116.1 | 25.0% | 2/4 | 0 |
-| 7  | @ATL | 59 | +0.056 | 54.2% |  0.0% | 122.4 | 33.3% | 2/5 | 0 |
-| 9  | LV   | 47 | −0.262 | 40.4% |  0.0% |  58.9 | 66.7% | 1/2 | 5 |
-| 10 | @DAL | 75 | +0.183 | 45.3% |  1.9% | 103.6 | 43.8% | 3/3 | 2 |
-| 11 | MIN  | 65 | −0.121 | 41.5% |  2.3% |  74.2 | 50.0% | 1/3 | 2 |
-| 12 | SEA  | 61 | −0.070 | 39.3% | 25.0% |  87.1 | 42.9% | 1/2 | 2 |
+| **Season** | | **681** | **−0.034** | **43.5%** | **6.1%** | **89.8** | **41.9%** | **17/33 (52%)** | **17** |
+| 1  | @LA  | 56 | −0.164 | 46.4% |  0.0% |  62.8 | 22.2% | 1/3 (33%) | 2 |
+| 2  | MIA  | 56 | +0.009 | 39.3% | 14.8% | 103.0 | 46.7% | 0/2 (0%) | 0 |
+| 3  | ARI  | 80 | +0.138 | 55.0% |  3.8% | 100.1 | 50.0% | 3/5 (60%) | 0 |
+| 4  | DEN  | 64 | +0.050 | 35.9% |  0.0% |  80.9 | 47.1% | 1/1 (100%) | 0 |
+| 5  | @SEA | 60 | −0.358 | 30.0% | 14.7% |  64.6 | 25.0% | 2/3 (67%) | 4 |
+| 6  | WAS  | 58 | +0.002 | 46.6% |  9.5% | 116.1 | 25.0% | 2/4 (50%) | 0 |
+| 7  | @ATL | 59 | +0.056 | 54.2% |  0.0% | 122.4 | 33.3% | 2/5 (40%) | 0 |
+| 9  | LV   | 47 | −0.262 | 40.4% |  0.0% |  58.9 | 66.7% | 1/2 (50%) | 5 |
+| 10 | @DAL | 75 | +0.183 | 45.3% |  1.9% | 103.6 | 43.8% | 3/3 (100%) | 2 |
+| 11 | MIN  | 65 | −0.121 | 41.5% |  2.3% |  74.2 | 50.0% | 1/3 (33%) | 2 |
+| 12 | SEA  | 61 | −0.070 | 39.3% | 25.0% |  87.1 | 42.9% | 1/2 (50%) | 2 |
 
 ```{ojs}
 //| echo: false
@@ -82,6 +82,6 @@ The defense is at its best on 3rd and long, 7th in the league, and at its worst 
 - Success rate is the share of plays where the offense gained positive EPA.
 - Sack rate is sacks divided by pass attempts plus sacks.
 - Opponent passer rating uses the official formula: attempts exclude sacks, and yards are passing yards.
-- A red zone trip is any opponent drive with a snap at or inside the 49ers' 20. It counts as a TD if the drive ended in an offensive touchdown.
+- Red zone TD allowed is touchdowns out of red zone trips, with the percentage in brackets. A red zone trip is any opponent drive with a snap at or inside the 49ers' 20. It counts as a TD if the drive ended in an offensive touchdown.
 - Takeaways are interceptions plus fumbles the offense lost on scrimmage plays. Special teams turnovers aren't included.
 - The R code that produces every number on this page is in [`_defense.R`](https://github.com/faisalrefai/nfl-site/blob/main/posts/2026-12-04-49ers-2026-defense/_defense.R).
