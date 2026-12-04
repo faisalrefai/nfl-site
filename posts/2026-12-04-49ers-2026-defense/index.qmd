@@ -40,7 +40,12 @@ Plot.plot({
   y: {label: "EPA per play allowed (lower is better)", grid: true},
   x: {label: null, domain: games.map(d => d.g)},
   marks: [
-    Plot.barY(games, {x: "g", y: "epa", fill: d => d.epa <= 0 ? "#AA0000" : "#B3995D", tip: true}),
+    Plot.barY(games, {
+      x: "g", y: "epa",
+      fill: d => d.epa <= 0 ? "#AA0000" : "#B3995D",
+      title: d => `Opponent: ${d.g.split(" ")[1]}\nEPA/play allowed: ${(d.epa > 0 ? "+" : d.epa < 0 ? "\u2212" : "") + Math.abs(d.epa).toFixed(3)}`,
+      tip: true
+    }),
     Plot.ruleY([0.009], {stroke: "currentColor", strokeDasharray: "4,4"}),
     Plot.text([{x: "12 SEA", y: 0.009}], {x: "x", y: "y", text: () => "NFL average +0.009", dy: -8, textAnchor: "end"}),
     Plot.ruleY([0])
