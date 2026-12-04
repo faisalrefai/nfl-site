@@ -12,21 +12,19 @@ His worst games were back to back on the road in the middle of the season, at Se
 
 ## Game by game
 
-| Week | Opponent | Att | QB Rating | QBR | Y/A | TD% | INT% | EPA/dropback |
-|:-----|:---------|----:|----------:|----:|----:|----:|-----:|-------------:|
-| **Season** | | **290** | **118.2** | **84.5** | **9.05** | **7.9%** | **1.7%** | **+0.336** |
-| 1  | @LA  | 34 | 105.6 | 89.4 |  6.03 |  8.8% | 2.9% | +0.207 |
-| 2  | MIA  | 22 | 149.1 | 99.7 | 13.05 |  9.1% | 0.0% | +0.883 |
-| 3  | ARI  | 27 | 133.8 | 80.3 | 11.00 | 14.8% | 0.0% | +0.723 |
-| 4  | DEN  | 29 | 111.0 | 67.5 |  7.52 |  6.9% | 0.0% | +0.267 |
-| 5  | @SEA | 30 |  89.4 | 64.9 |  6.30 |  6.7% | 3.3% | −0.029 |
-| 6  | WAS  | 29 | 111.9 | 71.8 |  9.10 |  3.4% | 0.0% | +0.103 |
-| 7  | @ATL | 39 |  77.7 | 50.0 |  7.38 |  2.6% | 5.1% | −0.040 |
-| 9  | LV   | 25 | 107.4 | 93.9 |  9.28 |  8.0% | 4.0% | +0.324 |
-| 10 | @DAL | 29 | 151.9 | 80.7 | 13.41 | 10.3% | 0.0% | +0.628 |
-| 11 | MIN  | 26 | 146.0 | 98.6 |  9.81 | 11.5% | 0.0% | +0.647 |
-
-"@" marks a road game. The 49ers had their bye in Week 8, and Purdy did not play in Week 12 (Mac Jones started against Seattle).
+| Week | Opponent | Att | Cmp% | QB Rating | QBR | Y/A | TD% | INT% | EPA/dropback |
+|:-----|:---------|----:|-----:|----------:|----:|----:|----:|-----:|-------------:|
+| **Season** | | **290** | **71.0%** | **118.2** | **84.5** | **9.05** | **7.9%** | **1.7%** | **+0.336** |
+| 1  | @LA  | 34 | 73.5% | 105.6 | 89.4 |  6.03 |  8.8% | 2.9% | +0.207 |
+| 2  | MIA  | 22 | 90.9% | 149.1 | 99.7 | 13.05 |  9.1% | 0.0% | +0.883 |
+| 3  | ARI  | 27 | 55.6% | 133.8 | 80.3 | 11.00 | 14.8% | 0.0% | +0.723 |
+| 4  | DEN  | 29 | 65.5% | 111.0 | 67.5 |  7.52 |  6.9% | 0.0% | +0.267 |
+| 5  | @SEA | 30 | 63.3% |  89.4 | 64.9 |  6.30 |  6.7% | 3.3% | −0.029 |
+| 6  | WAS  | 29 | 72.4% | 111.9 | 71.8 |  9.10 |  3.4% | 0.0% | +0.103 |
+| 7  | @ATL | 39 | 69.2% |  77.7 | 50.0 |  7.38 |  2.6% | 5.1% | −0.040 |
+| 9  | LV   | 25 | 68.0% | 107.4 | 93.9 |  9.28 |  8.0% | 4.0% | +0.324 |
+| 10 | @DAL | 29 | 75.9% | 151.9 | 80.7 | 13.41 | 10.3% | 0.0% | +0.628 |
+| 11 | MIN  | 26 | 80.8% | 146.0 | 98.6 |  9.81 | 11.5% | 0.0% | +0.647 |
 
 ```{ojs}
 //| echo: false
@@ -54,6 +52,7 @@ Plot.plot({
 
 | Metric | Purdy | Avg qualifying QB | All NFL passes | Purdy's rank (of 32) |
 |:-------|------:|------------------:|---------------:|---------------------:|
+| Completion %   | 71.0%  | 63.8%  | 63.8%  | 2nd  |
 | QB Rating      | 118.2  | 91.0   | 90.7   | 1st  |
 | QBR            | 84.5   | 58.3\* | n/a    | 1st\* |
 | Yards/attempt  | 9.05   | 7.21   | 7.14   | 1st  |
@@ -70,5 +69,6 @@ How the averages are defined:
 ## Notes
 
 - Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 12, and nflverse's copy of ESPN's weekly and season QBR.
-- Passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.
+- The 49ers had their bye in Week 8, and Purdy did not play in Week 12 (Mac Jones started against Seattle).
+- Completion %, passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.
 - EPA per dropback includes Purdy's pass attempts, sacks and scrambles. It differs slightly from the [by-quarter post](../2026-12-03-purdy-epa-by-quarter/index.qmd), which also included designed runs.
