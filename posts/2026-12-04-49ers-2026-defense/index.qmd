@@ -64,13 +64,13 @@ Rank 1 is the best defense: the lowest number for everything that's "allowed", a
 
 ## 3rd-down conversion % allowed by distance
 
-| Distance | Converted/attempts | 49ers | NFL average | 49ers' rank (of 32) |
+| 3rd and… (yards to go) | Conv/att | 49ers | NFL average | 49ers' rank (of 32) |
 |:---------|-------------------:|------:|------------:|--------------------:|
 | **All 3rd downs**                  | **62/148** | **41.9%** | **39.0%** | **21st** |
-| 3rd and short (1-4 yards)          | 34/49      | 69.4%     | 57.3%     | 32nd     |
-| 3rd and medium (5-7 yards)         | 15/39      | 38.5%     | 39.6%     | 17th     |
-| 3rd and long (8-10 yards)          | 6/29       | 20.7%     | 27.7%     | 7th      |
-| 3rd and very long (11+ yards)      | 7/31       | 22.6%     | 16.9%     | 26th     |
+| Short (1-4)      | 34/49      | 69.4%     | 57.3%     | 32nd     |
+| Medium (5-7)     | 15/39      | 38.5%     | 39.6%     | 17th     |
+| Long (8-10)      | 6/29       | 20.7%     | 27.7%     | 7th      |
+| Very long (11+)  | 7/31       | 22.6%     | 16.9%     | 26th     |
 
 The defense is at its best on 3rd and long, 7th in the league, and at its worst on 3rd and short, where it's last. Opponents also convert more often than usual on 3rd and 11 or more, though that's only 7 conversions on 31 tries. Rank 1 is the lowest conversion rate allowed.
 
