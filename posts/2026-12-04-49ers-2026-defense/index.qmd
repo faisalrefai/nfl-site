@@ -65,7 +65,7 @@ Rank 1 is the best defense: the lowest number for everything that's "allowed", a
 ## 3rd-down conversion % allowed by distance
 
 | 3rd and… (yards to go) | Conv/att | 49ers | NFL average | 49ers' rank (of 32) |
-|:---------|-------------------:|------:|------------:|--------------------:|
+|:------------------------------|---------:|------:|------:|-------:|
 | **All 3rd downs**                  | **62/148** | **41.9%** | **39.0%** | **21st** |
 | Short (1-4)      | 34/49      | 69.4%     | 57.3%     | 32nd     |
 | Medium (5-7)     | 15/39      | 38.5%     | 39.6%     | 17th     |
