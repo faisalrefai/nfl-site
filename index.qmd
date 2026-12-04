@@ -1,0 +1,11 @@
+---
+title: "NFL Numbers"
+subtitle: "Metrics and analysis from play-by-play data"
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+page-layout: full
+title-block-banner: true
+---

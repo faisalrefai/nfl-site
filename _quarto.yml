@@ -1,0 +1,20 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "NFL Numbers"
+  description: "NFL metrics and analysis built on free nflverse play-by-play data."
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true

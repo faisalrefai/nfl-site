@@ -1,0 +1,12 @@
+---
+title: "About"
+---
+
+This site publishes NFL metrics and analysis.
+
+**Data:** play-by-play data from [nflverse](https://github.com/nflverse) (nflfastR), which is free and public and goes back to 1999.
+
+**Key terms**
+
+- **EPA (Expected Points Added):** how much a play changed the offense's expected points. Positive is good for the offense.
+- **Success rate:** the share of plays with positive EPA.

@@ -1,0 +1,46 @@
+---
+title: "Brock Purdy's 2026 efficiency by quarter"
+description: "Purdy is at his best in the first quarter by EPA, but his success rate peaks in the third."
+date: 2026-12-03
+categories: [49ers, quarterbacks, EPA]
+---
+
+Brock Purdy has averaged **+0.316 EPA per play** across 338 dropbacks and runs in 2026. Splitting that by quarter shows a fast start: his first-quarter EPA (+0.375) is clearly his best, and the other three quarters sit almost level at about +0.29 to +0.30.
+
+Success rate tells a slightly different story. Purdy's best quarter by success rate is the **third** (64.4%), even though his EPA there is his lowest. That points to steady, positive plays after halftime with fewer of the big gains that drive EPA up.
+
+## By quarter
+
+| Quarter | Plays | EPA per play | Success rate |
+|:--------|------:|-------------:|-------------:|
+| Q1      |    91 |       +0.375 |        56.0% |
+| Q2      |    94 |       +0.298 |        57.4% |
+| Q3      |    73 |       +0.292 |        64.4% |
+| Q4      |    80 |       +0.293 |        58.8% |
+| **Season** | **338** | **+0.316** | **58.9%** |
+
+```{ojs}
+//| echo: false
+data = [
+  {quarter: "Q1", epa: 0.375, plays: 91},
+  {quarter: "Q2", epa: 0.298, plays: 94},
+  {quarter: "Q3", epa: 0.292, plays: 73},
+  {quarter: "Q4", epa: 0.293, plays: 80}
+]
+Plot.plot({
+  marginLeft: 50,
+  y: {label: "EPA per play", grid: true, domain: [0, 0.4]},
+  x: {label: null},
+  marks: [
+    Plot.barY(data, {x: "quarter", y: "epa", fill: "#AA0000", tip: true}),
+    Plot.ruleY([0.316], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: "Q4", y: 0.316}], {x: "x", y: "y", text: () => "Season +0.316", dy: -8, textAnchor: "end", dx: 30}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+## Notes
+
+- Data: nflverse play-by-play, 2026 regular season through Week 12.
+- Plays are Purdy's dropbacks and designed runs. Sample sizes per quarter are small (73 to 94 plays), so treat the gaps between quarters as early signals, not settled facts.
