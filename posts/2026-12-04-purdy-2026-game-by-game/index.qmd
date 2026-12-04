@@ -3,6 +3,7 @@ title: "Brock Purdy's 2026 season, game by game"
 description: "Purdy leads every qualifying NFL quarterback in passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
 date: 2026-12-04
 categories: [49ers, quarterbacks, EPA, QBR]
+css: styles.css
 ---
 
 Through ten starts, Brock Purdy has a **118.2 passer rating**, **9.05 yards per attempt** and **+0.336 EPA per dropback**. Among the 32 qualifying quarterbacks, he ranks first in passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.7% rate is 11th.
@@ -41,7 +42,7 @@ Plot.plot({
   y: {label: "EPA per dropback", grid: true},
   x: {label: null, domain: games.map(d => d.g)},
   marks: [
-    Plot.barY(games, {x: "g", y: "epa", fill: "#AA0000", tip: true}),
+    Plot.barY(games, {x: "g", y: "epa", fill: d => d.epa >= 0 ? "#AA0000" : "#B3995D", tip: true}),
     Plot.ruleY([0.048], {stroke: "currentColor", strokeDasharray: "4,4"}),
     Plot.text([{x: "11 MIN", y: 0.048}], {x: "x", y: "y", text: () => "Avg qualifying QB +0.048", dy: -8, textAnchor: "end"}),
     Plot.ruleY([0])
