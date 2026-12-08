@@ -121,3 +121,8 @@ for (b in levels(td3$bucket)) {
   x <- bt[defteam == "SF" & bucket == b]; l <- bl[bucket == b]
   cat("|", b, "|", sprintf("%d/%d", x$conv, x$att), "|", pct(x$pct), "|", pct(l$pct), "|", ord(x$rank), "|\n")
 }
+
+# ---- All 32 defenses: EPA/play allowed (horizontal bar chart under the comparison table) ----
+cat("\nojs teams (best first): ")
+invisible(team[order(epa), cat(sprintf('{team: "%s", epa: %.3f}, ', defteam, epa)), by = defteam])
+cat("\n")

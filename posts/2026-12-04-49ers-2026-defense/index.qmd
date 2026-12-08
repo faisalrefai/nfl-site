@@ -71,6 +71,41 @@ Plot.plot({
 
 Rank 1 is the best defense: the lowest number for everything that's "allowed", and the highest for sack rate and takeaways. The NFL average pools every play and drive in the league and computes the metric once.
 
+### EPA per play allowed, all 32 defenses
+
+Best defense at the top. The 49ers are in red; the dashed line is the NFL average.
+
+```{ojs}
+//| echo: false
+teams = [
+  {team: "KC", epa: -0.089}, {team: "LA", epa: -0.086}, {team: "SEA", epa: -0.082}, {team: "JAX", epa: -0.082},
+  {team: "MIN", epa: -0.064}, {team: "CHI", epa: -0.051}, {team: "PIT", epa: -0.049}, {team: "TB", epa: -0.046},
+  {team: "CLE", epa: -0.030}, {team: "GB", epa: -0.030}, {team: "SF", epa: -0.026}, {team: "BUF", epa: -0.022},
+  {team: "DEN", epa: -0.015}, {team: "HOU", epa: 0.001}, {team: "CIN", epa: 0.005}, {team: "NYG", epa: 0.012},
+  {team: "BAL", epa: 0.023}, {team: "WAS", epa: 0.024}, {team: "NE", epa: 0.030}, {team: "ATL", epa: 0.031},
+  {team: "CAR", epa: 0.035}, {team: "DET", epa: 0.038}, {team: "NO", epa: 0.039}, {team: "NYJ", epa: 0.048},
+  {team: "IND", epa: 0.054}, {team: "LAC", epa: 0.059}, {team: "PHI", epa: 0.071}, {team: "MIA", epa: 0.075},
+  {team: "LV", epa: 0.092}, {team: "ARI", epa: 0.102}, {team: "DAL", epa: 0.120}, {team: "TEN", epa: 0.121}
+]
+Plot.plot({
+  marginLeft: 50,
+  height: 640,
+  x: {label: "EPA per play allowed (lower is better)", labelArrow: "none", grid: true},
+  y: {label: null, domain: teams.map(d => d.team)},
+  marks: [
+    Plot.barX(teams, {
+      y: "team", x: "epa",
+      fill: d => d.team === "SF" ? "#AA0000" : "#B3995D",
+      title: d => `${d.team}: ${(d.epa > 0 ? "+" : d.epa < 0 ? "\u2212" : "") + Math.abs(d.epa).toFixed(3)} EPA/play allowed (rank ${teams.indexOf(d) + 1})`,
+      tip: true
+    }),
+    Plot.ruleX([0.011], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: 0.011, y: "KC"}], {x: "x", y: "y", text: () => "NFL avg +0.011", dx: 6, textAnchor: "start"}),
+    Plot.ruleX([0])
+  ]
+})
+```
+
 ## 3rd-down conversion % allowed by distance
 
 | 3rd and… (yards to go) | Conv/att | 49ers | NFL average | 49ers' rank (of 32) |
