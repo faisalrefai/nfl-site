@@ -98,3 +98,13 @@ body.quarto-dark .quarto-post .listing-title a, body.quarto-dark .quarto-post .l
 .quarto-post a, body.quarto-dark .quarto-post a { color: inherit; }
 .quarto-post .listing-title a { color: var(--niners-red); }
 body.quarto-dark .quarto-post .listing-title a { color: var(--niners-gold); }
+
+/* Home page sections: no date column, just title + description */
+.quarto-listing-default .quarto-post { grid-template-columns: 1fr !important; }
+.quarto-listing-default .quarto-post .metadata { display: none !important; }
+/* Show "Coming soon." under a section that has no posts yet */
+.quarto-listing .list:not(:has(.quarto-post)) + .listing-no-matching {
+  display: block !important;
+  font-style: italic;
+  color: #6c757d;
+}

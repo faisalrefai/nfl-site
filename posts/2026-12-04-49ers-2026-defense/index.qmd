@@ -2,6 +2,7 @@
 title: "The 49ers' 2026 defense, game by game"
 description: "An above-average defense by EPA per play, built on run defense and takeaways. Third downs and the pass rush are the weak spots."
 date: 2026-12-04
+home-section: defense
 categories: [49ers, defense, EPA]
 ---
 

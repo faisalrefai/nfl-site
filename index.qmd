@@ -1,13 +1,54 @@
 ---
 title: "NFL Numbers"
 subtitle: "Metrics and analysis from play-by-play data"
+# Each post says which section it belongs in with a line in its header:
+#   home-section: offense   -> 49ers Offensive Numbers
+#   home-section: defense   -> 49ers Defensive Numbers
+#   home-section: nfl       -> Rest of NFL
 listing:
-  contents: posts
-  sort: "date desc"
-  type: default
-  categories: false
+  - id: offense
+    contents: posts
+    include:
+      home-section: offense
+    sort: "date desc"
+    type: default
+    fields: [title, description]
+    categories: false
+  - id: defense
+    contents: posts
+    include:
+      home-section: defense
+    sort: "date desc"
+    type: default
+    fields: [title, description]
+    categories: false
+  - id: nfl
+    contents: posts
+    include:
+      home-section: nfl
+    sort: "date desc"
+    type: default
+    fields: [title, description]
+    categories: false
+language:
+  listing-page-no-matches: "Coming soon."
 page-layout: full
 title-block-banner: true
 ---
 
 ![](images/49ers-logo.svg){.home-logo fig-alt="San Francisco 49ers logo"}
+
+## 49ers Offensive Numbers
+
+::: {#offense}
+:::
+
+## 49ers Defensive Numbers
+
+::: {#defense}
+:::
+
+## Rest of NFL
+
+::: {#nfl}
+:::

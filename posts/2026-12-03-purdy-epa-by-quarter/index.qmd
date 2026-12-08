@@ -2,6 +2,7 @@
 title: "Brock Purdy's 2026 efficiency by quarter"
 description: "Purdy is excellent in the first, second and fourth quarters by EPA. The third quarter is his one soft spot."
 date: 2026-12-03
+home-section: offense
 categories: [49ers, quarterbacks, EPA]
 ---
 

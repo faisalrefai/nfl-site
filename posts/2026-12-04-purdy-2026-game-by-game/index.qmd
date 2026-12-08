@@ -2,6 +2,7 @@
 title: "Brock Purdy's 2026 season, game by game"
 description: "Purdy leads every qualifying NFL quarterback in completion %, passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
 date: 2026-12-04
+home-section: offense
 categories: [49ers, quarterbacks, EPA, QBR]
 ---
 
