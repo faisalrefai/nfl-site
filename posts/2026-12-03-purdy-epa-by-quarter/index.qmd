@@ -1,31 +1,31 @@
 ---
 title: "Brock Purdy's 2026 efficiency by quarter"
-description: "Purdy is at his best in the first quarter by EPA, but his success rate peaks in the third."
+description: "Purdy is excellent in the first, second and fourth quarters by EPA. The third quarter is his one soft spot."
 date: 2026-12-03
 categories: [49ers, quarterbacks, EPA]
 ---
 
-Brock Purdy has averaged **+0.316 EPA per play** across 338 dropbacks and runs in 2026. Splitting that by quarter shows a fast start: his first-quarter EPA (+0.375) is clearly his best, and the other three quarters sit almost level at about +0.29 to +0.30.
+Brock Purdy has averaged **+0.323 EPA per play** across 378 dropbacks and runs in 2026. Three of his four quarters sit almost level at +0.35 to +0.36, with the first quarter (+0.363) narrowly his best. The **third quarter** is the outlier at +0.206, well below the rest.
 
-Success rate tells a slightly different story. Purdy's best quarter by success rate is the **third** (64.4%), even though his EPA there is his lowest. That points to steady, positive plays after halftime with fewer of the big gains that drive EPA up.
+Success rate is much flatter. Every quarter falls between 56.6% and 60.0%, and the third quarter (59.5%) is right in the middle of that range. So Purdy is still moving the ball steadily after halftime; he's just producing fewer of the big plays that drive EPA up.
 
 ## By quarter
 
 | Quarter | Plays | EPA per play | Success rate |
 |:--------|------:|-------------:|-------------:|
-| Q1      |    91 |       +0.375 |        56.0% |
-| Q2      |    94 |       +0.298 |        57.4% |
-| Q3      |    73 |       +0.292 |        64.4% |
-| Q4      |    80 |       +0.293 |        58.8% |
-| **Season** | **338** | **+0.316** | **58.9%** |
+| Q1      |    99 |       +0.363 |        56.6% |
+| Q2      |   105 |       +0.357 |        59.0% |
+| Q3      |    84 |       +0.206 |        59.5% |
+| Q4      |    90 |       +0.348 |        60.0% |
+| **Season** | **378** | **+0.323** | **58.7%** |
 
 ```{ojs}
 //| echo: false
 data = [
-  {quarter: "Q1", epa: 0.375, plays: 91},
-  {quarter: "Q2", epa: 0.298, plays: 94},
-  {quarter: "Q3", epa: 0.292, plays: 73},
-  {quarter: "Q4", epa: 0.293, plays: 80}
+  {quarter: "Q1", epa: 0.363, plays: 99},
+  {quarter: "Q2", epa: 0.357, plays: 105},
+  {quarter: "Q3", epa: 0.206, plays: 84},
+  {quarter: "Q4", epa: 0.348, plays: 90}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -33,8 +33,8 @@ Plot.plot({
   x: {label: null},
   marks: [
     Plot.barY(data, {x: "quarter", y: "epa", fill: "#AA0000", tip: true}),
-    Plot.ruleY([0.316], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: "Q4", y: 0.316}], {x: "x", y: "y", text: () => "Season +0.316", dy: -8, textAnchor: "end", dx: 30}),
+    Plot.ruleY([0.323], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: "Q4", y: 0.323}], {x: "x", y: "y", text: () => "Season +0.323", dy: -8, textAnchor: "end", dx: 30}),
     Plot.ruleY([0])
   ]
 })
@@ -42,5 +42,6 @@ Plot.plot({
 
 ## Notes
 
-- Data: nflverse play-by-play, 2026 regular season through Week 12.
-- Plays are Purdy's dropbacks and designed runs. Sample sizes per quarter are small (73 to 94 plays), so treat the gaps between quarters as early signals, not settled facts.
+- Data: nflverse play-by-play, 2026 regular season through Week 13 (the 49ers' win at the Giants on December 6).
+- Plays are Purdy's dropbacks and designed runs. Sample sizes per quarter are small (84 to 105 plays), so treat the gaps between quarters as early signals, not settled facts.
+- The R code that produces these numbers is in [`_purdy.R`](https://github.com/faisalrefai/nfl-site/blob/main/posts/2026-12-04-purdy-2026-game-by-game/_purdy.R).

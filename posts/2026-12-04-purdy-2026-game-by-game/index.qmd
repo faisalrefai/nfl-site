@@ -1,29 +1,30 @@
 ---
 title: "Brock Purdy's 2026 season, game by game"
-description: "Purdy leads every qualifying NFL quarterback in passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
+description: "Purdy leads every qualifying NFL quarterback in completion %, passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
 date: 2026-12-04
 categories: [49ers, quarterbacks, EPA, QBR]
 ---
 
-Through ten starts, Brock Purdy has a **118.2 passer rating**, **9.05 yards per attempt** and **+0.336 EPA per dropback**. Among the 32 qualifying quarterbacks, he ranks first in passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.7% rate is 11th.
+Through eleven starts, Brock Purdy has a **120.6 passer rating**, **9.05 yards per attempt** and **+0.346 EPA per dropback**. Among the 29 qualifying quarterbacks, he ranks first in completion percentage, passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.5% rate is 7th.
 
-His worst games were back to back on the road in the middle of the season, at Seattle and at Atlanta, the only two games with negative EPA per dropback. Since the Week 8 bye he has been at or near his best, with a 151.9 rating at Dallas and a 146.0 rating against Minnesota.
+His worst games were back to back on the road in the middle of the season, at Seattle and at Atlanta, the only two games with negative EPA per dropback. Since the Week 8 bye he has been at or near his best, with a 154.5 rating at Dallas, 146.0 against Minnesota, and 140.3 in Sunday's 33-23 win at the Giants, where he threw four touchdowns and no interceptions on 34 attempts.
 
 ## Game by game
 
 | Week | Opponent | Att | Cmp% | QB Rating | QBR | Y/A | TD% | INT% | EPA/dropback |
 |:-----|:---------|----:|-----:|----------:|----:|----:|----:|-----:|-------------:|
-| **Season** | | **290** | **71.0%** | **118.2** | **84.5** | **9.05** | **7.9%** | **1.7%** | **+0.336** |
-| 1  | @LA  | 34 | 73.5% | 105.6 | 89.4 |  6.03 |  8.8% | 2.9% | +0.207 |
-| 2  | MIA  | 22 | 90.9% | 149.1 | 99.7 | 13.05 |  9.1% | 0.0% | +0.883 |
-| 3  | ARI  | 27 | 55.6% | 133.8 | 80.3 | 11.00 | 14.8% | 0.0% | +0.723 |
-| 4  | DEN  | 29 | 65.5% | 111.0 | 67.5 |  7.52 |  6.9% | 0.0% | +0.267 |
-| 5  | @SEA | 30 | 63.3% |  89.4 | 64.9 |  6.30 |  6.7% | 3.3% | −0.029 |
-| 6  | WAS  | 29 | 72.4% | 111.9 | 71.8 |  9.10 |  3.4% | 0.0% | +0.103 |
-| 7  | @ATL | 39 | 69.2% |  77.7 | 50.0 |  7.38 |  2.6% | 5.1% | −0.040 |
+| **Season** | | **324** | **71.3%** | **120.6** | **85.0** | **9.05** | **8.3%** | **1.5%** | **+0.346** |
+| 1  | @LA  | 34 | 73.5% | 105.6 | 89.1 |  6.03 |  8.8% | 2.9% | +0.207 |
+| 2  | MIA  | 22 | 90.9% | 149.1 | 99.6 | 13.05 |  9.1% | 0.0% | +0.883 |
+| 3  | ARI  | 27 | 55.6% | 133.8 | 81.6 | 11.00 | 14.8% | 0.0% | +0.723 |
+| 4  | DEN  | 30 | 63.3% | 107.4 | 68.3 |  7.27 |  6.7% | 0.0% | +0.267 |
+| 5  | @SEA | 29 | 65.5% |  92.5 | 65.2 |  6.52 |  6.9% | 3.4% | −0.029 |
+| 6  | WAS  | 29 | 72.4% | 111.9 | 70.4 |  9.10 |  3.4% | 0.0% | +0.103 |
+| 7  | @ATL | 40 | 67.5% |  75.8 | 51.3 |  7.20 |  2.5% | 5.0% | −0.040 |
 | 9  | LV   | 25 | 68.0% | 107.4 | 93.9 |  9.28 |  8.0% | 4.0% | +0.324 |
-| 10 | @DAL | 29 | 75.9% | 151.9 | 80.7 | 13.41 | 10.3% | 0.0% | +0.628 |
-| 11 | MIN  | 26 | 80.8% | 146.0 | 98.6 |  9.81 | 11.5% | 0.0% | +0.647 |
+| 10 | @DAL | 28 | 78.6% | 154.5 | 80.8 | 13.89 | 10.7% | 0.0% | +0.628 |
+| 11 | MIN  | 26 | 80.8% | 146.0 | 98.7 |  9.81 | 11.5% | 0.0% | +0.647 |
+| 13 | @NYG | 34 | 73.5% | 140.3 | 87.5 |  9.06 | 11.8% | 0.0% | +0.433 |
 
 ```{ojs}
 //| echo: false
@@ -31,7 +32,7 @@ games = [
   {g: "1 @LA", epa: 0.207}, {g: "2 MIA", epa: 0.883}, {g: "3 ARI", epa: 0.723},
   {g: "4 DEN", epa: 0.267}, {g: "5 @SEA", epa: -0.029}, {g: "6 WAS", epa: 0.103},
   {g: "7 @ATL", epa: -0.040}, {g: "9 LV", epa: 0.324}, {g: "10 @DAL", epa: 0.628},
-  {g: "11 MIN", epa: 0.647}
+  {g: "11 MIN", epa: 0.647}, {g: "13 @NYG", epa: 0.433}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -40,8 +41,8 @@ Plot.plot({
   x: {label: null, domain: games.map(d => d.g)},
   marks: [
     Plot.barY(games, {x: "g", y: "epa", fill: d => d.epa >= 0 ? "#AA0000" : "#B3995D", tip: true}),
-    Plot.ruleY([0.048], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: "11 MIN", y: 0.048}], {x: "x", y: "y", text: () => "Avg qualifying QB +0.048", dy: -8, textAnchor: "end"}),
+    Plot.ruleY([0.057], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: "13 @NYG", y: 0.057}], {x: "x", y: "y", text: () => "Avg qualifying QB +0.057", dy: -8, textAnchor: "end"}),
     Plot.ruleY([0])
   ]
 })
@@ -49,25 +50,27 @@ Plot.plot({
 
 ## Purdy vs. the 2026 NFL average
 
-| Metric | Purdy | Avg qualifying QB | All NFL passes | Purdy's rank (of 32) |
+| Metric | Purdy | Avg qualifying QB | All NFL passes | Purdy's rank (of 29) |
 |:-------|------:|------------------:|---------------:|---------------------:|
-| Completion %   | 71.0%  | 63.8%  | 63.8%  | 2nd  |
-| QB Rating      | 118.2  | 91.0   | 90.7   | 1st  |
-| QBR            | 84.5   | 58.3\* | n/a    | 1st\* |
-| Yards/attempt  | 9.05   | 7.21   | 7.14   | 1st  |
-| TD%            | 7.9%   | 4.6%   | 4.5%   | 1st  |
-| INT%           | 1.7%   | 2.3%   | 2.3%   | 11th |
-| EPA/dropback   | +0.336 | +0.048 | +0.038 | 1st  |
+| Completion %   | 71.3%  | 64.0%  | 63.7%  | 1st  |
+| QB Rating      | 120.6  | 91.5   | 90.8   | 1st  |
+| QBR            | 85.0   | 58.9\* | n/a    | 1st\* |
+| Yards/attempt  | 9.05   | 7.28   | 7.18   | 1st  |
+| TD%            | 8.3%   | 4.6%   | 4.6%   | 1st  |
+| INT%           | 1.5%   | 2.3%   | 2.3%   | 7th  |
+| EPA/dropback   | +0.346 | +0.057 | +0.042 | 1st  |
 
 How the averages are defined:
 
-- **Avg qualifying QB** is the simple average of each qualifying quarterback's season number, so every starter counts equally. A quarterback qualifies with at least 14 pass attempts per team game, the NFL's own threshold for passing leaderboards. That gives 32 quarterbacks.
+- **Avg qualifying QB** is the simple average of each qualifying quarterback's season number, so every starter counts equally. A quarterback qualifies with at least 14 pass attempts per team game, the NFL's own threshold for passing leaderboards. That gives 29 quarterbacks.
 - **All NFL passes** pools every pass attempt and dropback in the league, by every player, and computes the metric once. It's the league as a whole.
 - \*QBR is ESPN's metric and can't be rebuilt from play-by-play, so there is no league-wide pooled number. Its average and rank use ESPN's own list of 29 qualified quarterbacks. ESPN scales QBR so that 50 is roughly average.
 
 ## Notes
 
-- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 12, and nflverse's copy of ESPN's weekly and season QBR.
+- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 13 (the 49ers' win at the Giants on December 6), and nflverse's copy of ESPN's weekly and season QBR.
 - The 49ers had their bye in Week 8, and Purdy did not play in Week 12 (Mac Jones started against Seattle).
 - Completion %, passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.
+- Game-by-game numbers for earlier weeks can shift slightly from older versions of this page when nflverse corrects its play-by-play or ESPN revises QBR.
 - EPA per dropback includes Purdy's pass attempts, sacks and scrambles. It differs slightly from the [by-quarter post](../2026-12-03-purdy-epa-by-quarter/index.qmd), which also included designed runs.
+- The R code that produces every number on this page is in [`_purdy.R`](https://github.com/faisalrefai/nfl-site/blob/main/posts/2026-12-04-purdy-2026-game-by-game/_purdy.R).
