@@ -92,4 +92,4 @@ The defense is at its best on 3rd and long, 10th in the league, and at its worst
 - Opponent passer rating uses the official formula: attempts exclude sacks, and yards are passing yards.
 - Red zone TD % is the share of opponent red zone trips that ended in a touchdown. A red zone trip is any opponent drive with a snap at or inside the 49ers' 20. It counts as a TD if the drive ended in an offensive touchdown.
 - Takeaways are interceptions plus fumbles the offense lost on scrimmage plays. Special teams turnovers aren't included.
-- The R code that produces every number on this page is in [`_defense.R`](https://github.com/faisalrefai/nfl-site/blob/main/posts/2026-12-04-49ers-2026-defense/_defense.R).
+- Every number on this page is computed in R from the nflverse data described above.

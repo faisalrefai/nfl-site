@@ -44,4 +44,4 @@ Plot.plot({
 
 - Data: nflverse play-by-play, 2026 regular season through Week 13 (the 49ers' win at the Giants on December 6).
 - Plays are Purdy's dropbacks and designed runs. Sample sizes per quarter are small (84 to 105 plays), so treat the gaps between quarters as early signals, not settled facts.
-- The R code that produces these numbers is in [`_purdy.R`](https://github.com/faisalrefai/nfl-site/blob/main/posts/2026-12-04-purdy-2026-game-by-game/_purdy.R).
+- Every number on this page is computed in R from the nflverse data described above.
