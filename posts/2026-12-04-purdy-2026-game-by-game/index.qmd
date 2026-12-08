@@ -73,4 +73,4 @@ How the averages are defined:
 - Completion %, passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.
 - Game-by-game numbers for earlier weeks can shift slightly from older versions of this page when nflverse corrects its play-by-play or ESPN revises QBR.
 - EPA per dropback includes Purdy's pass attempts, sacks and scrambles. It differs slightly from the [by-quarter post](../2026-12-03-purdy-epa-by-quarter/index.qmd), which also included designed runs.
-- The R code that produces every number on this page is in [`_purdy.R`](https://github.com/faisalrefai/nfl-site/blob/main/posts/2026-12-04-purdy-2026-game-by-game/_purdy.R).
+- Every number on this page is computed in R from the nflverse data described above.
