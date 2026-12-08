@@ -108,3 +108,6 @@ body.quarto-dark .quarto-post .listing-title a { color: var(--niners-gold); }
   font-style: italic;
   color: #6c757d;
 }
+
+/* Post pages: show only "Last updated", not the original publish date */
+#title-block-header .quarto-title-meta > div:has(> .quarto-title-meta-contents > p.date) { display: none; }

@@ -19,8 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, so we know when each page last changed
       - uses: quarto-dev/quarto-actions/setup@v2
+      # Stamp each page with the time of its last commit, so "Last updated" is accurate.
+      - name: Set page times from git history
+        run: |
+          git ls-files '*.qmd' | while read -r f; do
+            touch -d "@$(git log -1 --format=%ct -- "$f")" "$f"
+          done
       - name: Render site
+        env:
+          TZ: America/Los_Angeles   # show times in Pacific
         run: quarto render
       # Copy the finished site to the "cloudflare-site" branch.
       # Cloudflare Pages serves that branch as-is (no build step needed there).

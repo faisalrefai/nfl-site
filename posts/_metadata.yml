@@ -1,1 +1,7 @@
 title-block-banner: true
+# Show when each post was last changed (date + time, Pacific) instead of the publish date.
+# The publish workflow sets each file's time from its last git commit.
+date-modified: last-modified
+date-format: "MMMM D, YYYY [at] h:mm A [PT]"
+language:
+  title-block-modified: "Last updated"
