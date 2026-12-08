@@ -19,14 +19,14 @@ rating <- function(cmp, att, yds, td, int) {
   (cl((cmp/att - 0.3) * 5) + cl((yds/att - 3) * 0.25) + cl(td/att * 20) + cl(2.375 - int/att * 25)) / 6 * 100
 }
 
-# ---- Post 1: by quarter (dropbacks + designed runs) ----
+# ---- "By quarter" section (dropbacks + designed runs) ----
 q <- pbp[play_type %in% c("pass", "run") & two_point_attempt == 0 & !is.na(epa) & posteam == "SF" &
          (passer_player_name == QB | rusher_player_name == QB)]
 cat("== By quarter ==\n")
 invisible(q[qtr <= 4, cat("|", paste0("Q", qtr), "|", .N, "|", sgn(mean(epa)), "|", pct(mean(success)), "|\n"), by = qtr])
 cat("| Season |", nrow(q), "|", sgn(mean(q$epa)), "|", pct(mean(q$success)), "|\n")
 
-# ---- Post 2: passing by game ----
+# ---- "Game by game" and "vs. NFL average" sections ----
 pa <- pbp[!is.na(passer_player_name) & (complete_pass == 1 | incomplete_pass == 1 | interception == 1) & two_point_attempt == 0]
 box <- function(d, by) d[, .(att = .N, cmp = sum(complete_pass), yds = sum(passing_yards, na.rm = TRUE),
                              td = sum(pass_touchdown), int = sum(interception)), by = by]

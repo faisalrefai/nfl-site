@@ -1,6 +1,8 @@
 ---
-title: "Brock Purdy's 2026 season, game by game"
-description: "Purdy leads every qualifying NFL quarterback in completion %, passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
+title: "Brock Purdy's Metrics"
+description: "Game by game, against the NFL average, and by quarter. Purdy leads every qualifying NFL quarterback in completion %, passer rating, QBR, yards per attempt, TD rate and EPA per dropback."
+aliases:
+  - ../2026-12-03-purdy-epa-by-quarter/index.html
 date: 2026-12-04
 home-section: offense
 categories: [49ers, quarterbacks, EPA, QBR]
@@ -67,11 +69,47 @@ How the averages are defined:
 - **All NFL passes** pools every pass attempt and dropback in the league, by every player, and computes the metric once. It's the league as a whole.
 - \*QBR is ESPN's metric and can't be rebuilt from play-by-play, so there is no league-wide pooled number. Its average and rank use ESPN's own list of 29 qualified quarterbacks. ESPN scales QBR so that 50 is roughly average.
 
+## By quarter
+
+Counting both dropbacks and designed runs (378 plays), Purdy has averaged **+0.323 EPA per play**. Three of his four quarters sit almost level at +0.35 to +0.36, with the first quarter (+0.363) narrowly his best. The **third quarter** is the outlier at +0.206, well below the rest.
+
+Success rate is much flatter. Every quarter falls between 56.6% and 60.0%, and the third quarter (59.5%) is right in the middle of that range. So Purdy is still moving the ball steadily after halftime; he's just producing fewer of the big plays that drive EPA up.
+
+| Quarter | Plays | EPA per play | Success rate |
+|:--------|------:|-------------:|-------------:|
+| Q1      |    99 |       +0.363 |        56.6% |
+| Q2      |   105 |       +0.357 |        59.0% |
+| Q3      |    84 |       +0.206 |        59.5% |
+| Q4      |    90 |       +0.348 |        60.0% |
+| **Season** | **378** | **+0.323** | **58.7%** |
+
+```{ojs}
+//| echo: false
+data = [
+  {quarter: "Q1", epa: 0.363, plays: 99},
+  {quarter: "Q2", epa: 0.357, plays: 105},
+  {quarter: "Q3", epa: 0.206, plays: 84},
+  {quarter: "Q4", epa: 0.348, plays: 90}
+]
+Plot.plot({
+  marginLeft: 50,
+  y: {label: "EPA per play", grid: true, domain: [0, 0.4]},
+  x: {label: null},
+  marks: [
+    Plot.barY(data, {x: "quarter", y: "epa", fill: "#AA0000", tip: true}),
+    Plot.ruleY([0.323], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: "Q4", y: 0.323}], {x: "x", y: "y", text: () => "Season +0.323", dy: -8, textAnchor: "end", dx: 30}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
 ## Notes
 
 - Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 13 (the 49ers' win at the Giants on December 6), and nflverse's copy of ESPN's weekly and season QBR.
 - The 49ers had their bye in Week 8, and Purdy did not play in Week 12 (Mac Jones started against Seattle).
+- By-quarter sample sizes are small (84 to 105 plays), so treat the gaps between quarters as early signals, not settled facts.
 - Completion %, passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.
 - Game-by-game numbers for earlier weeks can shift slightly from older versions of this page when nflverse corrects its play-by-play or ESPN revises QBR.
-- EPA per dropback includes Purdy's pass attempts, sacks and scrambles. It differs slightly from the [by-quarter post](../2026-12-03-purdy-epa-by-quarter/index.qmd), which also included designed runs.
+- EPA per dropback includes Purdy's pass attempts, sacks and scrambles. It differs slightly from the by-quarter section, which counts plays (dropbacks plus designed runs) instead.
 - Every number on this page is computed in R from the nflverse data described above.
