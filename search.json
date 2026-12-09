@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "index.html#ers-offensive-numbers",
+    "href": "index.html#ers-offensive-numbers",
+    "title": "NFL Numbers",
+    "section": "49ers Offensive Numbers",
+    "text": "49ers Offensive Numbers\n\n\n\n\n\nBrock Purdy’s Metrics\n\n\n\nGame by game, against the NFL average, and by quarter. Purdy leads every qualifying NFL quarterback in completion %, passer rating, QBR, yards per attempt, TD rate and EPA per dropback.\n\n\n\n\n\n\n\n\nComing soon."
+  },
+  {
+    "objectID": "index.html#ers-defensive-numbers",
+    "href": "index.html#ers-defensive-numbers",
+    "title": "NFL Numbers",
+    "section": "49ers Defensive Numbers",
+    "text": "49ers Defensive Numbers\n\n\n\n\n\nThe 49ers’ 2026 defense, game by game\n\n\n\nAn above-average defense by EPA per play, built on run defense and takeaways. Third downs and the pass rush are the weak spots.\n\n\n\n\n\n\n\n\nComing soon."
+  },
+  {
+    "objectID": "index.html#rest-of-nfl",
+    "href": "index.html#rest-of-nfl",
+    "title": "NFL Numbers",
+    "section": "Rest of NFL",
+    "text": "Rest of NFL\n\n\n\n\nComing soon."
+  },
+  {
+    "objectID": "posts/2026-12-04-purdy-2026-game-by-game/index.html",
+    "href": "posts/2026-12-04-purdy-2026-game-by-game/index.html",
+    "title": "Brock Purdy’s Metrics",
+    "section": "",
+    "text": "Through eleven starts, Brock Purdy has a 120.6 passer rating, 9.05 yards per attempt and +0.346 EPA per dropback. Among the 29 qualifying quarterbacks, he ranks first in completion percentage, passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he’s merely good is interceptions: his 1.5% rate is 7th.\nHis worst games were back to back on the road in the middle of the season, at Seattle and at Atlanta, the only two games with negative EPA per dropback. Since the Week 8 bye he has been at or near his best, with a 154.5 rating at Dallas, 146.0 against Minnesota, and 140.3 in Sunday’s 33-23 win at the Giants, where he threw four touchdowns and no interceptions on 34 attempts."
+  },
+  {
+    "objectID": "posts/2026-12-04-purdy-2026-game-by-game/index.html#game-by-game",
+    "href": "posts/2026-12-04-purdy-2026-game-by-game/index.html#game-by-game",
+    "title": "Brock Purdy’s Metrics",
+    "section": "Game by game",
+    "text": "Game by game\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nOpponent\nAtt\nCmp%\nQB Rating\nQBR\nY/A\nTD%\nINT%\nEPA/dropback\n\n\n\n\nSeason\n\n324\n71.3%\n120.6\n85.0\n9.05\n8.3%\n1.5%\n+0.346\n\n\n1\n@LA\n34\n73.5%\n105.6\n89.1\n6.03\n8.8%\n2.9%\n+0.207\n\n\n2\nMIA\n22\n90.9%\n149.1\n99.6\n13.05\n9.1%\n0.0%\n+0.883\n\n\n3\nARI\n27\n55.6%\n133.8\n81.6\n11.00\n14.8%\n0.0%\n+0.723\n\n\n4\nDEN\n30\n63.3%\n107.4\n68.3\n7.27\n6.7%\n0.0%\n+0.267\n\n\n5\n@SEA\n29\n65.5%\n92.5\n65.2\n6.52\n6.9%\n3.4%\n−0.029\n\n\n6\nWAS\n29\n72.4%\n111.9\n70.4\n9.10\n3.4%\n0.0%\n+0.103\n\n\n7\n@ATL\n40\n67.5%\n75.8\n51.3\n7.20\n2.5%\n5.0%\n−0.040\n\n\n9\nLV\n25\n68.0%\n107.4\n93.9\n9.28\n8.0%\n4.0%\n+0.324\n\n\n10\n@DAL\n28\n78.6%\n154.5\n80.8\n13.89\n10.7%\n0.0%\n+0.628\n\n\n11\nMIN\n26\n80.8%\n146.0\n98.7\n9.81\n11.5%\n0.0%\n+0.647\n\n\n13\n@NYG\n34\n73.5%\n140.3\n87.5\n9.06\n11.8%\n0.0%\n+0.433\n\n\n\n\ngames = [\n  {g: \"1 @LA\", epa: 0.207}, {g: \"2 MIA\", epa: 0.883}, {g: \"3 ARI\", epa: 0.723},\n  {g: \"4 DEN\", epa: 0.267}, {g: \"5 @SEA\", epa: -0.029}, {g: \"6 WAS\", epa: 0.103},\n  {g: \"7 @ATL\", epa: -0.040}, {g: \"9 LV\", epa: 0.324}, {g: \"10 @DAL\", epa: 0.628},\n  {g: \"11 MIN\", epa: 0.647}, {g: \"13 @NYG\", epa: 0.433}\n]\nPlot.plot({\n  marginLeft: 50,\n  marginBottom: 40,\n  y: {label: \"EPA per dropback\", grid: true},\n  x: {label: null, domain: games.map(d =&gt; d.g)},\n  marks: [\n    Plot.barY(games, {x: \"g\", y: \"epa\", fill: d =&gt; d.epa &gt;= 0 ? \"#AA0000\" : \"#B3995D\", tip: true}),\n    Plot.ruleY([0.057], {stroke: \"currentColor\", strokeDasharray: \"4,4\"}),\n    Plot.text([{x: \"13 @NYG\", y: 0.057}], {x: \"x\", y: \"y\", text: () =&gt; \"Avg qualifying QB +0.057\", dy: -8, textAnchor: \"end\"}),\n    Plot.ruleY([0])\n  ]\n})"
+  },
+  {
+    "objectID": "posts/2026-12-04-purdy-2026-game-by-game/index.html#purdy-vs.-the-2026-nfl-average",
+    "href": "posts/2026-12-04-purdy-2026-game-by-game/index.html#purdy-vs.-the-2026-nfl-average",
+    "title": "Brock Purdy’s Metrics",
+    "section": "Purdy vs. the 2026 NFL average",
+    "text": "Purdy vs. the 2026 NFL average\n\n\n\n\n\n\n\n\n\n\nMetric\nPurdy\nAvg qualifying QB\nAll NFL passes\nPurdy’s rank (of 29)\n\n\n\n\nCompletion %\n71.3%\n64.0%\n63.7%\n1st\n\n\nQB Rating\n120.6\n91.5\n90.8\n1st\n\n\nQBR\n85.0\n58.9*\nn/a\n1st*\n\n\nYards/attempt\n9.05\n7.28\n7.18\n1st\n\n\nTD%\n8.3%\n4.6%\n4.6%\n1st\n\n\nINT%\n1.5%\n2.3%\n2.3%\n7th\n\n\nEPA/dropback\n+0.346\n+0.057\n+0.042\n1st\n\n\n\nHow the averages are defined:\n\nAvg qualifying QB is the simple average of each qualifying quarterback’s season number, so every starter counts equally. A quarterback qualifies with at least 14 pass attempts per team game, the NFL’s own threshold for passing leaderboards. That gives 29 quarterbacks.\nAll NFL passes pools every pass attempt and dropback in the league, by every player, and computes the metric once. It’s the league as a whole.\n*QBR is ESPN’s metric and can’t be rebuilt from play-by-play, so there is no league-wide pooled number. Its average and rank use ESPN’s own list of 29 qualified quarterbacks. ESPN scales QBR so that 50 is roughly average."
+  },
+  {
+    "objectID": "posts/2026-12-04-purdy-2026-game-by-game/index.html#by-quarter",
+    "href": "posts/2026-12-04-purdy-2026-game-by-game/index.html#by-quarter",
+    "title": "Brock Purdy’s Metrics",
+    "section": "By quarter",
+    "text": "By quarter\nCounting both dropbacks and designed runs (378 plays), Purdy has averaged +0.323 EPA per play. Three of his four quarters sit almost level at +0.35 to +0.36, with the first quarter (+0.363) narrowly his best. The third quarter is the outlier at +0.206, well below the rest.\nSuccess rate is much flatter. Every quarter falls between 56.6% and 60.0%, and the third quarter (59.5%) is right in the middle of that range. So Purdy is still moving the ball steadily after halftime; he’s just producing fewer of the big plays that drive EPA up.\n\n\n\nQuarter\nPlays\nEPA per play\nSuccess rate\n\n\n\n\nQ1\n99\n+0.363\n56.6%\n\n\nQ2\n105\n+0.357\n59.0%\n\n\nQ3\n84\n+0.206\n59.5%\n\n\nQ4\n90\n+0.348\n60.0%\n\n\nSeason\n378\n+0.323\n58.7%\n\n\n\n\ndata = [\n  {quarter: \"Q1\", epa: 0.363, plays: 99},\n  {quarter: \"Q2\", epa: 0.357, plays: 105},\n  {quarter: \"Q3\", epa: 0.206, plays: 84},\n  {quarter: \"Q4\", epa: 0.348, plays: 90}\n]\nPlot.plot({\n  marginLeft: 50,\n  y: {label: \"EPA per play\", grid: true, domain: [0, 0.4]},\n  x: {label: null},\n  marks: [\n    Plot.barY(data, {x: \"quarter\", y: \"epa\", fill: \"#AA0000\", tip: true}),\n    Plot.ruleY([0.323], {stroke: \"currentColor\", strokeDasharray: \"4,4\"}),\n    Plot.text([{x: \"Q4\", y: 0.323}], {x: \"x\", y: \"y\", text: () =&gt; \"Season +0.323\", dy: -8, textAnchor: \"end\", dx: 30}),\n    Plot.ruleY([0])\n  ]\n})"
+  },
+  {
+    "objectID": "posts/2026-12-04-purdy-2026-game-by-game/index.html#notes",
+    "href": "posts/2026-12-04-purdy-2026-game-by-game/index.html#notes",
+    "title": "Brock Purdy’s Metrics",
+    "section": "Notes",
+    "text": "Notes\n\nData: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 13 (the 49ers’ win at the Giants on December 6), and nflverse’s copy of ESPN’s weekly and season QBR.\nThe 49ers had their bye in Week 8, and Purdy did not play in Week 12 (Mac Jones started against Seattle).\nBy-quarter sample sizes are small (84 to 105 plays), so treat the gaps between quarters as early signals, not settled facts.\nCompletion %, passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.\nGame-by-game numbers for earlier weeks can shift slightly from older versions of this page when nflverse corrects its play-by-play or ESPN revises QBR.\nEPA per dropback includes Purdy’s pass attempts, sacks and scrambles. It differs slightly from the by-quarter section, which counts plays (dropbacks plus designed runs) instead.\nEvery number on this page is computed in R from the nflverse data described above."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This site publishes NFL metrics and analysis.\nData: play-by-play data from nflverse (nflfastR), which is free and public and goes back to 1999.\nKey terms\n\nEPA (Expected Points Added): how much a play changed the offense’s expected points. Positive is good for the offense.\nSuccess rate: the share of plays with positive EPA.\n\nDisclaimer: this is an unofficial fan site and is not affiliated with the San Francisco 49ers or the NFL. The 49ers name and logo are trademarks of their owners."
+  },
+  {
+    "objectID": "posts/2026-12-04-49ers-2026-defense/index.html",
+    "href": "posts/2026-12-04-49ers-2026-defense/index.html",
+    "title": "The 49ers’ 2026 defense, game by game",
+    "section": "",
+    "text": "Through twelve games, the 49ers defense has allowed −0.026 EPA per play, 11th best in the NFL, against a league average of +0.011. The strengths are clear: they rank 4th against the run (−0.087 EPA per rush), 3rd in takeaways per game (19 in 12 games) and 11th in red zone TD % allowed (20 touchdowns on 37 trips).\nThe weak spots are third downs and the pass rush. Opponents convert 43.4% of their third downs, 26th in the league. Most of that damage comes on 3rd and short, where opponents convert 69.1% of the time, 31st in the NFL. The 5.9% sack rate ranks 23rd, and it comes in bursts: 18 of the 27 sacks came in three games (Miami, and both Seattle games), and four games had none at all. Takeaways are streaky too. Nine of the 19 came in two games, at Seattle and against Las Vegas, and those were also the defense’s two best games by EPA. The worst were at Dallas (+0.183) and against Arizona (+0.138).\nSunday’s 33-23 win at the Giants fit the pattern. The defense forced two takeaways but allowed +0.075 EPA per play, let New York convert 63.6% of its third downs, and gave up touchdowns on three of four red zone trips. That game pulled the season numbers down a little, from 8th to 11th in EPA per play allowed."
+  },
+  {
+    "objectID": "posts/2026-12-04-49ers-2026-defense/index.html#game-by-game",
+    "href": "posts/2026-12-04-49ers-2026-defense/index.html#game-by-game",
+    "title": "The 49ers’ 2026 defense, game by game",
+    "section": "Game by game",
+    "text": "Game by game\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWeek\nOpponent\nPlays\nEPA/play\nSuccess %\nSack %\nOpp rating\n3rd down %\nRed zone TD %\nTakeaways\n\n\n\n\nSeason\n\n736\n−0.026\n43.5%\n5.9%\n88.5\n43.4%\n54.1%\n19\n\n\n1\n@LA\n56\n−0.164\n46.4%\n0.0%\n62.8\n22.2%\n33.3%\n2\n\n\n2\nMIA\n56\n+0.009\n39.3%\n14.8%\n103.0\n46.7%\n0.0%\n0\n\n\n3\nARI\n80\n+0.138\n55.0%\n3.8%\n100.1\n50.0%\n60.0%\n0\n\n\n4\nDEN\n64\n+0.050\n35.9%\n0.0%\n80.9\n47.1%\n100.0%\n0\n\n\n5\n@SEA\n60\n−0.358\n30.0%\n14.7%\n64.6\n25.0%\n66.7%\n4\n\n\n6\nWAS\n58\n+0.002\n46.6%\n9.5%\n116.1\n25.0%\n50.0%\n0\n\n\n7\n@ATL\n59\n+0.056\n54.2%\n0.0%\n122.4\n33.3%\n40.0%\n0\n\n\n9\nLV\n47\n−0.262\n40.4%\n0.0%\n58.9\n66.7%\n50.0%\n5\n\n\n10\n@DAL\n75\n+0.183\n45.3%\n1.9%\n103.6\n43.8%\n100.0%\n2\n\n\n11\nMIN\n65\n−0.121\n41.5%\n2.3%\n74.2\n50.0%\n33.3%\n2\n\n\n12\nSEA\n61\n−0.070\n39.3%\n25.0%\n87.1\n42.9%\n50.0%\n2\n\n\n13\n@NYG\n55\n+0.075\n43.6%\n2.9%\n72.9\n63.6%\n75.0%\n2\n\n\n\n\ngames = [\n  {g: \"1 @LA\", epa: -0.164}, {g: \"2 MIA\", epa: 0.009}, {g: \"3 ARI\", epa: 0.138},\n  {g: \"4 DEN\", epa: 0.050}, {g: \"5 @SEA\", epa: -0.358}, {g: \"6 WAS\", epa: 0.002},\n  {g: \"7 @ATL\", epa: 0.056}, {g: \"9 LV\", epa: -0.262}, {g: \"10 @DAL\", epa: 0.183},\n  {g: \"11 MIN\", epa: -0.121}, {g: \"12 SEA\", epa: -0.070}, {g: \"13 @NYG\", epa: 0.075}\n]\nPlot.plot({\n  marginLeft: 50,\n  marginBottom: 40,\n  y: {label: \"EPA per play allowed (lower is better)\", grid: true},\n  x: {label: null, domain: games.map(d =&gt; d.g)},\n  marks: [\n    Plot.barY(games, {\n      x: \"g\", y: \"epa\",\n      fill: d =&gt; d.epa &lt;= 0 ? \"#AA0000\" : \"#B3995D\",\n      title: d =&gt; `Opponent: ${d.g.split(\" \")[1]}\\nEPA/play allowed: ${(d.epa &gt; 0 ? \"+\" : d.epa &lt; 0 ? \"\\u2212\" : \"\") + Math.abs(d.epa).toFixed(3)}`,\n      tip: true\n    }),\n    Plot.ruleY([0.011], {stroke: \"currentColor\", strokeDasharray: \"4,4\"}),\n    Plot.text([{x: \"13 @NYG\", y: 0.011}], {x: \"x\", y: \"y\", text: () =&gt; \"NFL average +0.011\", dy: -8, textAnchor: \"end\"}),\n    Plot.ruleY([0])\n  ]\n})"
+  },
+  {
+    "objectID": "posts/2026-12-04-49ers-2026-defense/index.html#ers-vs.-the-2026-nfl-average",
+    "href": "posts/2026-12-04-49ers-2026-defense/index.html#ers-vs.-the-2026-nfl-average",
+    "title": "The 49ers’ 2026 defense, game by game",
+    "section": "49ers vs. the 2026 NFL average",
+    "text": "49ers vs. the 2026 NFL average\n\n\n\nMetric\n49ers\nNFL average\n49ers’ rank (of 32)\n\n\n\n\nEPA/play allowed\n−0.026\n+0.011\n11th\n\n\nSuccess rate allowed\n43.5%\n44.1%\n13th\n\n\nSack rate\n5.9%\n6.9%\n23rd\n\n\nOpponent passer rating\n88.5\n91.3\n14th\n\n\n3rd-down conversion % allowed\n43.4%\n39.1%\n26th\n\n\nRed zone TD % allowed\n54.1%\n59.0%\n11th\n\n\nTakeaways per game\n1.58\n1.19\n3rd\n\n\n\nRank 1 is the best defense: the lowest number for everything that’s “allowed”, and the highest for sack rate and takeaways. The NFL average pools every play and drive in the league and computes the metric once.\n\nEPA per play allowed, all 32 defenses\nBest defense at the top. The 49ers are in red; the dashed line is the NFL average.\n\nteams = [\n  {team: \"KC\", epa: -0.089}, {team: \"LA\", epa: -0.086}, {team: \"SEA\", epa: -0.082}, {team: \"JAX\", epa: -0.082},\n  {team: \"MIN\", epa: -0.064}, {team: \"CHI\", epa: -0.051}, {team: \"PIT\", epa: -0.049}, {team: \"TB\", epa: -0.046},\n  {team: \"CLE\", epa: -0.030}, {team: \"GB\", epa: -0.030}, {team: \"SF\", epa: -0.026}, {team: \"BUF\", epa: -0.022},\n  {team: \"DEN\", epa: -0.015}, {team: \"HOU\", epa: 0.001}, {team: \"CIN\", epa: 0.005}, {team: \"NYG\", epa: 0.012},\n  {team: \"BAL\", epa: 0.023}, {team: \"WAS\", epa: 0.024}, {team: \"NE\", epa: 0.030}, {team: \"ATL\", epa: 0.031},\n  {team: \"CAR\", epa: 0.035}, {team: \"DET\", epa: 0.038}, {team: \"NO\", epa: 0.039}, {team: \"NYJ\", epa: 0.048},\n  {team: \"IND\", epa: 0.054}, {team: \"LAC\", epa: 0.059}, {team: \"PHI\", epa: 0.071}, {team: \"MIA\", epa: 0.075},\n  {team: \"LV\", epa: 0.092}, {team: \"ARI\", epa: 0.102}, {team: \"DAL\", epa: 0.120}, {team: \"TEN\", epa: 0.121}\n]\nPlot.plot({\n  marginLeft: 50,\n  height: 640,\n  x: {label: \"EPA per play allowed (lower is better)\", labelArrow: \"none\", grid: true},\n  y: {label: null, domain: teams.map(d =&gt; d.team)},\n  marks: [\n    Plot.barX(teams, {\n      y: \"team\", x: \"epa\",\n      fill: d =&gt; d.team === \"SF\" ? \"#AA0000\" : \"#B3995D\",\n      title: d =&gt; `${d.team}: ${(d.epa &gt; 0 ? \"+\" : d.epa &lt; 0 ? \"\\u2212\" : \"\") + Math.abs(d.epa).toFixed(3)} EPA/play allowed (rank ${teams.indexOf(d) + 1})`,\n      tip: true\n    }),\n    Plot.ruleX([0.011], {stroke: \"currentColor\", strokeDasharray: \"4,4\"}),\n    Plot.text([{x: 0.011, y: \"KC\"}], {x: \"x\", y: \"y\", text: () =&gt; \"NFL avg +0.011\", dx: 6, textAnchor: \"start\"}),\n    Plot.ruleX([0])\n  ]\n})"
+  },
+  {
+    "objectID": "posts/2026-12-04-49ers-2026-defense/index.html#rd-down-conversion-allowed-by-distance",
+    "href": "posts/2026-12-04-49ers-2026-defense/index.html#rd-down-conversion-allowed-by-distance",
+    "title": "The 49ers’ 2026 defense, game by game",
+    "section": "3rd-down conversion % allowed by distance",
+    "text": "3rd-down conversion % allowed by distance\n\n\n\n\n\n\n\n\n\n\n3rd and… (yards to go)\nConv/att\n49ers\nNFL average\n49ers’ rank (of 32)\n\n\n\n\nAll 3rd downs\n69/159\n43.4%\n39.1%\n26th\n\n\nShort (1-4)\n38/55\n69.1%\n57.4%\n31st\n\n\nMedium (5-7)\n16/40\n40.0%\n39.9%\n18th\n\n\nLong (8-10)\n7/30\n23.3%\n27.6%\n10th\n\n\nVery long (11+)\n8/34\n23.5%\n16.8%\n27th\n\n\n\nThe defense is at its best on 3rd and long, 10th in the league, and at its worst on 3rd and short, where only one team is worse. Opponents also convert more often than usual on 3rd and 11 or more, though that’s only 8 conversions on 34 tries. Rank 1 is the lowest conversion rate allowed."
+  },
+  {
+    "objectID": "posts/2026-12-04-49ers-2026-defense/index.html#notes",
+    "href": "posts/2026-12-04-49ers-2026-defense/index.html#notes",
+    "title": "The 49ers’ 2026 defense, game by game",
+    "section": "Notes",
+    "text": "Notes\n\nData: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 13 (the 49ers’ win at the Giants on December 6). League comparisons include every game nflverse had posted by then. The 49ers had their bye in Week 8.\nPlays are opponent pass and run plays, including sacks and scrambles. Two-point tries and plays wiped out by penalties are left out.\nA 3rd down counts as converted if the offense gained a first down or scored, including through a defensive penalty. Distance is yards to go before the snap.\nSuccess rate is the share of plays where the offense gained positive EPA.\nSack rate is sacks divided by pass attempts plus sacks.\nOpponent passer rating uses the official formula: attempts exclude sacks, and yards are passing yards.\nRed zone TD % is the share of opponent red zone trips that ended in a touchdown. A red zone trip is any opponent drive with a snap at or inside the 49ers’ 20. It counts as a TD if the drive ended in an offensive touchdown.\nTakeaways are interceptions plus fumbles the offense lost on scrimmage plays. Special teams turnovers aren’t included.\nEvery number on this page is computed in R from the nflverse data described above."
+  }
+]
