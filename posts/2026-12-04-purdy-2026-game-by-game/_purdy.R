@@ -47,9 +47,9 @@ s <- quals[passer_player_name == QB]
 s_qbr <- qbr_s[name_short == "B. Purdy", qbr_total]
 cat("\n== Season ==  qualifying QBs:", nrow(quals), "\n")
 cat("| **Season** | |", s$att, "|", pct(s$cp), "|", sprintf("%.1f", s$rt), "|", sprintf("%.1f", s_qbr), "|",
-    sprintf("%.2f", s$ya), "|", pct(s$tdp), "|", pct(s$inp), "|", sgn(s$epa), "|\n")
+    sprintf("%.2f", s$ya), "|", pct(s$tdp), "|", s$int, "|", pct(s$inp), "|", sgn(s$epa), "|\n")
 invisible(pg[order(week), cat("|", week, "|", opp, "|", att, "|", pct(cmp/att), "|", sprintf("%.1f", rating(cmp, att, yds, td, int)), "|",
-                    sprintf("%.1f", qbr), "|", sprintf("%.2f", yds/att), "|", pct(td/att), "|", pct(int/att), "|", sgn(epa), "|\n"), by = week])
+                    sprintf("%.1f", qbr), "|", sprintf("%.2f", yds/att), "|", pct(td/att), "|", int, "|", pct(int/att), "|", sgn(epa), "|\n"), by = week])
 cat("\nojs: "); invisible(pg[order(week), cat(sprintf('{g: "%d %s", epa: %.3f}, ', week, opp, epa))])
 
 # Comparison
