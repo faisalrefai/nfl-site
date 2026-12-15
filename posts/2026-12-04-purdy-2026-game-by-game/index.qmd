@@ -8,7 +8,15 @@ home-section: offense
 categories: [49ers, quarterbacks, EPA, QBR]
 ---
 
-Through twelve starts, Brock Purdy has a **120.3 passer rating**, **8.95 yards per attempt** and **+0.337 EPA per dropback**. Among the 29 qualifying quarterbacks, he ranks first in completion percentage, passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.4% rate is 6th.
+| Through 12 starts | Purdy | Rank among 29 qualifying QBs |
+|:------------------|------:|-----------------------------:|
+| Completion %      | 71.3%  | **1st**  |
+| Passer rating     | 120.3  | **1st**  |
+| ESPN QBR          | 84.4   | **1st**  |
+| Yards/attempt     | 8.95   | **1st**  |
+| TD%               | 8.2%   | **1st**  |
+| EPA/dropback      | +0.337 | **1st**  |
+| INT%              | 1.4%   | 6th      |
 
 His worst games were back to back on the road in the middle of the season, at Seattle and at Atlanta, the only two games with negative EPA per dropback. Since the Week 8 bye he has been at or near his best, with a 154.5 rating at Dallas, 146.0 against Minnesota and 140.3 at the Giants. In Sunday's 27-12 win over the Rams he was efficient rather than spectacular: 20 of 28 for 217 yards, two touchdowns, no interceptions, a 117.7 rating and +0.238 EPA per dropback. He hasn't thrown an interception in four straight starts.
 
