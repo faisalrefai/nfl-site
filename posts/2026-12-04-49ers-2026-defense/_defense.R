@@ -88,9 +88,9 @@ pct  <- function(x, d = 1) sprintf(paste0("%.", d, "f%%"), 100 * x)
 sgn  <- function(x) sub("^-", "−", sprintf("%+.3f", x))
 ord  <- function(n) paste0(n, ifelse(n %% 100 %in% 11:13, "th", c("th","st","nd","rd",rep("th",6))[n %% 10 + 1]))
 s <- team[defteam == "SF"]
-cat("\n| **Season** | |", s$plays, "|", sgn(s$epa), "|", pct(s$success), "|", pct(s$sack_rate), "|",
+cat("\n| **Season** | |", s$plays, "|", sgn(s$epa), "|", pct(s$success), "|", s$sacks, "|", pct(s$sack_rate), "|",
     sprintf("%.1f", s$opp_rating), "|", pct(s$third_pct), "|", sprintf("%d/%d", s$rz_td, s$rz_trips), "|", s$takeaways, "|\n")
-sf_games[, cat("|", week, "|", opp, "|", plays, "|", sgn(epa), "|", pct(success), "|", pct(sack_rate), "|",
+sf_games[, cat("|", week, "|", opp, "|", plays, "|", sgn(epa), "|", pct(success), "|", sacks, "|", pct(sack_rate), "|",
                sprintf("%.1f", opp_rating), "|", pct(third_pct), "|", sprintf("%d/%d", rz_td, rz_trips), "|", takeaways, "|\n"),
          by = week]
 cat("\nojs: "); sf_games[, cat(sprintf('{g: "%d %s", epa: %.3f}, ', week, opp, epa))]
