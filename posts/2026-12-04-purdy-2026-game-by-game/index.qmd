@@ -8,26 +8,27 @@ home-section: offense
 categories: [49ers, quarterbacks, EPA, QBR]
 ---
 
-Through eleven starts, Brock Purdy has a **120.6 passer rating**, **9.05 yards per attempt** and **+0.346 EPA per dropback**. Among the 29 qualifying quarterbacks, he ranks first in completion percentage, passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.5% rate is 7th.
+Through twelve starts, Brock Purdy has a **120.3 passer rating**, **8.95 yards per attempt** and **+0.337 EPA per dropback**. Among the 29 qualifying quarterbacks, he ranks first in completion percentage, passer rating, ESPN QBR, yards per attempt, touchdown rate and EPA per dropback. The one category where he's merely good is interceptions: his 1.4% rate is 6th.
 
-His worst games were back to back on the road in the middle of the season, at Seattle and at Atlanta, the only two games with negative EPA per dropback. Since the Week 8 bye he has been at or near his best, with a 154.5 rating at Dallas, 146.0 against Minnesota, and 140.3 in Sunday's 33-23 win at the Giants, where he threw four touchdowns and no interceptions on 34 attempts.
+His worst games were back to back on the road in the middle of the season, at Seattle and at Atlanta, the only two games with negative EPA per dropback. Since the Week 8 bye he has been at or near his best, with a 154.5 rating at Dallas, 146.0 against Minnesota and 140.3 at the Giants. In Sunday's 27-12 win over the Rams he was efficient rather than spectacular: 20 of 28 for 217 yards, two touchdowns, no interceptions, a 117.7 rating and +0.238 EPA per dropback. He hasn't thrown an interception in four straight starts.
 
 ## Game by game
 
 | Week | Opponent | Att | Cmp% | QB Rating | QBR | Y/A | TD% | INT% | EPA/dropback |
 |:-----|:---------|----:|-----:|----------:|----:|----:|----:|-----:|-------------:|
-| **Season** | | **324** | **71.3%** | **120.6** | **85.0** | **9.05** | **8.3%** | **1.5%** | **+0.346** |
-| 1  | @LA  | 34 | 73.5% | 105.6 | 89.1 |  6.03 |  8.8% | 2.9% | +0.207 |
+| **Season** | | **352** | **71.3%** | **120.3** | **84.4** | **8.95** | **8.2%** | **1.4%** | **+0.337** |
+| 1  | @LA  | 34 | 73.5% | 105.6 | 88.7 |  6.03 |  8.8% | 2.9% | +0.207 |
 | 2  | MIA  | 22 | 90.9% | 149.1 | 99.6 | 13.05 |  9.1% | 0.0% | +0.883 |
-| 3  | ARI  | 27 | 55.6% | 133.8 | 81.6 | 11.00 | 14.8% | 0.0% | +0.723 |
-| 4  | DEN  | 30 | 63.3% | 107.4 | 68.3 |  7.27 |  6.7% | 0.0% | +0.267 |
-| 5  | @SEA | 29 | 65.5% |  92.5 | 65.2 |  6.52 |  6.9% | 3.4% | −0.029 |
-| 6  | WAS  | 29 | 72.4% | 111.9 | 70.4 |  9.10 |  3.4% | 0.0% | +0.103 |
-| 7  | @ATL | 40 | 67.5% |  75.8 | 51.3 |  7.20 |  2.5% | 5.0% | −0.040 |
-| 9  | LV   | 25 | 68.0% | 107.4 | 93.9 |  9.28 |  8.0% | 4.0% | +0.324 |
-| 10 | @DAL | 28 | 78.6% | 154.5 | 80.8 | 13.89 | 10.7% | 0.0% | +0.628 |
-| 11 | MIN  | 26 | 80.8% | 146.0 | 98.7 |  9.81 | 11.5% | 0.0% | +0.647 |
-| 13 | @NYG | 34 | 73.5% | 140.3 | 87.5 |  9.06 | 11.8% | 0.0% | +0.433 |
+| 3  | ARI  | 27 | 55.6% | 133.8 | 82.0 | 11.00 | 14.8% | 0.0% | +0.723 |
+| 4  | DEN  | 30 | 63.3% | 107.4 | 68.4 |  7.27 |  6.7% | 0.0% | +0.267 |
+| 5  | @SEA | 29 | 65.5% |  92.5 | 66.6 |  6.52 |  6.9% | 3.4% | −0.029 |
+| 6  | WAS  | 29 | 72.4% | 111.9 | 69.8 |  9.10 |  3.4% | 0.0% | +0.103 |
+| 7  | @ATL | 40 | 67.5% |  75.8 | 49.1 |  7.20 |  2.5% | 5.0% | −0.040 |
+| 9  | LV   | 25 | 68.0% | 107.4 | 93.2 |  9.28 |  8.0% | 4.0% | +0.324 |
+| 10 | @DAL | 28 | 78.6% | 154.5 | 81.0 | 13.89 | 10.7% | 0.0% | +0.628 |
+| 11 | MIN  | 26 | 80.8% | 146.0 | 98.8 |  9.81 | 11.5% | 0.0% | +0.647 |
+| 13 | @NYG | 34 | 73.5% | 140.3 | 86.9 |  9.06 | 11.8% | 0.0% | +0.433 |
+| 14 | LA   | 28 | 71.4% | 117.7 | 81.2 |  7.75 |  7.1% | 0.0% | +0.238 |
 
 ```{ojs}
 //| echo: false
@@ -35,7 +36,8 @@ games = [
   {g: "1 @LA", epa: 0.207}, {g: "2 MIA", epa: 0.883}, {g: "3 ARI", epa: 0.723},
   {g: "4 DEN", epa: 0.267}, {g: "5 @SEA", epa: -0.029}, {g: "6 WAS", epa: 0.103},
   {g: "7 @ATL", epa: -0.040}, {g: "9 LV", epa: 0.324}, {g: "10 @DAL", epa: 0.628},
-  {g: "11 MIN", epa: 0.647}, {g: "13 @NYG", epa: 0.433}
+  {g: "11 MIN", epa: 0.647}, {g: "13 @NYG", epa: 0.433},
+  {g: "14 LA", epa: 0.238}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -44,8 +46,8 @@ Plot.plot({
   x: {label: null, domain: games.map(d => d.g)},
   marks: [
     Plot.barY(games, {x: "g", y: "epa", fill: d => d.epa >= 0 ? "#AA0000" : "#B3995D", tip: true}),
-    Plot.ruleY([0.057], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: "13 @NYG", y: 0.057}], {x: "x", y: "y", text: () => "Avg qualifying QB +0.057", dy: -8, textAnchor: "end"}),
+    Plot.ruleY([0.060], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: "14 LA", y: 0.060}], {x: "x", y: "y", text: () => "Avg qualifying QB +0.060", dy: -8, textAnchor: "end"}),
     Plot.ruleY([0])
   ]
 })
@@ -55,13 +57,13 @@ Plot.plot({
 
 | Metric | Purdy | Avg qualifying QB | All NFL passes | Purdy's rank (of 29) |
 |:-------|------:|------------------:|---------------:|---------------------:|
-| Completion %   | 71.3%  | 64.0%  | 63.7%  | 1st  |
-| QB Rating      | 120.6  | 91.5   | 90.8   | 1st  |
-| QBR            | 85.0   | 58.9\* | n/a    | 1st\* |
-| Yards/attempt  | 9.05   | 7.28   | 7.18   | 1st  |
-| TD%            | 8.3%   | 4.6%   | 4.6%   | 1st  |
-| INT%           | 1.5%   | 2.3%   | 2.3%   | 7th  |
-| EPA/dropback   | +0.346 | +0.057 | +0.042 | 1st  |
+| Completion %   | 71.3%  | 64.1%  | 63.8%  | 1st  |
+| QB Rating      | 120.3  | 92.0   | 91.1   | 1st  |
+| QBR            | 84.4   | 59.7\* | n/a    | 1st\* |
+| Yards/attempt  | 8.95   | 7.28   | 7.19   | 1st  |
+| TD%            | 8.2%   | 4.7%   | 4.6%   | 1st  |
+| INT%           | 1.4%   | 2.3%   | 2.3%   | 6th  |
+| EPA/dropback   | +0.337 | +0.060 | +0.045 | 1st  |
 
 How the averages are defined:
 
@@ -71,25 +73,25 @@ How the averages are defined:
 
 ## By quarter
 
-Counting both dropbacks and designed runs (378 plays), Purdy has averaged **+0.323 EPA per play**. Three of his four quarters sit almost level at +0.35 to +0.36, with the first quarter (+0.363) narrowly his best. The **third quarter** is the outlier at +0.206, well below the rest.
+Counting both dropbacks and designed runs (414 plays), Purdy has averaged **+0.315 EPA per play**. He's at his best early: the first quarter (+0.391) and second quarter (+0.361) lead the way, and the fourth (+0.286) isn't far behind. The **third quarter** is the outlier at +0.202, well below the rest.
 
-Success rate is much flatter. Every quarter falls between 56.6% and 60.0%, and the third quarter (59.5%) is right in the middle of that range. So Purdy is still moving the ball steadily after halftime; he's just producing fewer of the big plays that drive EPA up.
+Success rate is much flatter. Every quarter falls between 57.1% and 60.2%, and the third quarter (59.1%) is near the top of that range. So Purdy is still moving the ball steadily after halftime; he's just producing fewer of the big plays that drive EPA up.
 
 | Quarter | Plays | EPA per play | Success rate |
 |:--------|------:|-------------:|-------------:|
-| Q1      |    99 |       +0.363 |        56.6% |
-| Q2      |   105 |       +0.357 |        59.0% |
-| Q3      |    84 |       +0.206 |        59.5% |
-| Q4      |    90 |       +0.348 |        60.0% |
-| **Season** | **378** | **+0.323** | **58.7%** |
+| Q1      |   105 |       +0.391 |        57.1% |
+| Q2      |   118 |       +0.361 |        60.2% |
+| Q3      |    93 |       +0.202 |        59.1% |
+| Q4      |    98 |       +0.286 |        57.1% |
+| **Season** | **414** | **+0.315** | **58.5%** |
 
 ```{ojs}
 //| echo: false
 data = [
-  {quarter: "Q1", epa: 0.363, plays: 99},
-  {quarter: "Q2", epa: 0.357, plays: 105},
-  {quarter: "Q3", epa: 0.206, plays: 84},
-  {quarter: "Q4", epa: 0.348, plays: 90}
+  {quarter: "Q1", epa: 0.391, plays: 105},
+  {quarter: "Q2", epa: 0.361, plays: 118},
+  {quarter: "Q3", epa: 0.202, plays: 93},
+  {quarter: "Q4", epa: 0.286, plays: 98}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -97,8 +99,8 @@ Plot.plot({
   x: {label: null},
   marks: [
     Plot.barY(data, {x: "quarter", y: "epa", fill: "#AA0000", tip: true}),
-    Plot.ruleY([0.323], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: "Q4", y: 0.323}], {x: "x", y: "y", text: () => "Season +0.323", dy: -8, textAnchor: "end", dx: 30}),
+    Plot.ruleY([0.315], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: "Q4", y: 0.315}], {x: "x", y: "y", text: () => "Season +0.315", dy: -8, textAnchor: "end", dx: 30}),
     Plot.ruleY([0])
   ]
 })
@@ -106,9 +108,9 @@ Plot.plot({
 
 ## Notes
 
-- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 13 (the 49ers' win at the Giants on December 6), and nflverse's copy of ESPN's weekly and season QBR.
+- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 14 (the 49ers' win over the Rams on December 13), and nflverse's copy of ESPN's weekly and season QBR.
 - The 49ers had their bye in Week 8, and Purdy did not play in Week 12 (Mac Jones started against Seattle).
-- By-quarter sample sizes are small (84 to 105 plays), so treat the gaps between quarters as early signals, not settled facts.
+- By-quarter sample sizes are small (93 to 118 plays), so treat the gaps between quarters as early signals, not settled facts.
 - Completion %, passer rating, Y/A, TD% and INT% use the official definitions: attempts exclude sacks, and yards are passing yards.
 - Game-by-game numbers for earlier weeks can shift slightly from older versions of this page when nflverse corrects its play-by-play or ESPN revises QBR.
 - EPA per dropback includes Purdy's pass attempts, sacks and scrambles. It differs slightly from the by-quarter section, which counts plays (dropbacks plus designed runs) instead.
