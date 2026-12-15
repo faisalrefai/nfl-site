@@ -1,0 +1,119 @@
+---
+title: "Quarterback efficiency: CPOE vs. EPA per play"
+description: "Every qualifying NFL starter on one chart: how accurate they are against expectation, and how much value they add per play. Brock Purdy is alone in the top right."
+date: 2026-12-15
+home-section: nfl
+categories: [quarterbacks, EPA, CPOE]
+---
+
+Each dot is a quarterback, through Week 14 of the 2026 regular season. Going **right** means more accurate than expected: completion percentage above expected (CPOE) adjusts for how hard each throw was, based on depth, distance to the receiver and pressure. Going **up** means more value per play: EPA per play counts the quarterback's dropbacks (passes, sacks, scrambles), his designed runs, and penalties on those plays. Bigger dots mean more plays. The dashed red lines are the averages of the 32 qualifying quarterbacks (at least 200 plays), and the gray line is the trend across all of them. Hover over a dot for the exact numbers.
+
+```{ojs}
+//| echo: false
+qbs = [
+  {qb: "B.Purdy", team: "SF", plays: 437, cpoe: 6.9, epa: 0.317, color: "#AA0000"},
+  {qb: "D.Prescott", team: "DAL", plays: 575, cpoe: 1.4, epa: 0.196, color: "#002244"},
+  {qb: "J.Burrow", team: "CIN", plays: 570, cpoe: 7.6, epa: 0.195, color: "#FB4F14"},
+  {qb: "J.Goff", team: "DET", plays: 500, cpoe: 1.2, epa: 0.187, color: "#0076B6"},
+  {qb: "J.Allen", team: "BUF", plays: 533, cpoe: 1.1, epa: 0.167, color: "#00338D"},
+  {qb: "P.Mahomes", team: "KC", plays: 512, cpoe: 1.2, epa: 0.156, color: "#E31837"},
+  {qb: "T.Lawrence", team: "JAX", plays: 445, cpoe: 2.2, epa: 0.149, color: "#006778"},
+  {qb: "C.Stroud", team: "HOU", plays: 576, cpoe: 1.1, epa: 0.143, color: "#03202F"},
+  {qb: "D.Maye", team: "NE", plays: 351, cpoe: 7.0, epa: 0.142, color: "#002244"},
+  {qb: "J.Love", team: "GB", plays: 531, cpoe: 0.9, epa: 0.135, color: "#203731"},
+  {qb: "C.Williams", team: "CHI", plays: 398, cpoe: 2.5, epa: 0.119, color: "#0B162A"},
+  {qb: "K.Cousins", team: "LV", plays: 570, cpoe: 0.2, epa: 0.106, color: "#000000"},
+  {qb: "J.McCarthy", team: "NYG", plays: 287, cpoe: -2.4, epa: 0.090, color: "#0B2265"},
+  {qb: "B.Young", team: "CAR", plays: 542, cpoe: 2.0, epa: 0.083, color: "#0085CA"},
+  {qb: "M.Stafford", team: "LA", plays: 511, cpoe: -0.1, epa: 0.067, color: "#003594"},
+  {qb: "S.Darnold", team: "SEA", plays: 329, cpoe: 0.5, epa: 0.062, color: "#002244"},
+  {qb: "B.Nix", team: "DEN", plays: 526, cpoe: -0.7, epa: 0.056, color: "#002244"},
+  {qb: "G.Smith", team: "NYJ", plays: 453, cpoe: 2.7, epa: 0.047, color: "#003F2D"},
+  {qb: "C.Ward", team: "TEN", plays: 516, cpoe: 1.9, epa: 0.023, color: "#4495D2"},
+  {qb: "J.Winston", team: "NYG", plays: 221, cpoe: -6.4, epa: 0.022, color: "#0B2265"},
+  {qb: "D.Watson", team: "CLE", plays: 448, cpoe: -1.0, epa: 0.020, color: "#FF3C00"},
+  {qb: "J.Daniels", team: "WAS", plays: 393, cpoe: 1.9, epa: 0.016, color: "#5A1414"},
+  {qb: "J.Brissett", team: "ARI", plays: 533, cpoe: -0.5, epa: 0.016, color: "#97233F"},
+  {qb: "T.Shough", team: "NO", plays: 523, cpoe: -0.3, epa: 0.011, color: "#D3BC8D"},
+  {qb: "M.Willis", team: "MIA", plays: 292, cpoe: -4.8, epa: -0.024, color: "#008E97"},
+  {qb: "B.Mayfield", team: "TB", plays: 378, cpoe: 1.4, epa: -0.025, color: "#A71930"},
+  {qb: "A.Rodgers", team: "PIT", plays: 427, cpoe: -1.6, epa: -0.027, color: "#000000"},
+  {qb: "M.Penix", team: "ATL", plays: 326, cpoe: -5.5, epa: -0.028, color: "#A71930"},
+  {qb: "K.Murray", team: "MIN", plays: 203, cpoe: 2.0, epa: -0.038, color: "#4F2683"},
+  {qb: "J.Herbert", team: "LAC", plays: 458, cpoe: -2.3, epa: -0.056, color: "#007BC7"},
+  {qb: "K.McCord", team: "MIA", plays: 215, cpoe: -8.3, epa: -0.130, color: "#008E97"},
+  {qb: "D.Jones", team: "IND", plays: 421, cpoe: -6.1, epa: -0.151, color: "#002C5F"}
+]
+avgEpa = 0.064
+avgCpoe = 0.2
+function qbChart(qbs, width) {
+  const height = Math.round(width * 0.72);
+  const opts = {
+    width, height,
+    marginLeft: 55, marginBottom: 45, marginRight: 20, marginTop: 20,
+    inset: 20,
+    x: {label: "Completion % above expected (CPOE)", labelAnchor: "center", labelArrow: "none", grid: true},
+    y: {label: "EPA per play (passes, rushes and penalties)", labelAnchor: "center", labelArrow: "none", grid: true},
+    r: {range: [3, 11]}
+  };
+  // First pass: get the scales, then place each name where it doesn't collide.
+  const base = Plot.plot({...opts, marks: [Plot.dot(qbs, {x: "cpoe", y: "epa", r: "plays"})]});
+  const sx = base.scale("x"), sy = base.scale("y"), sr = base.scale("r");
+  const boxes = qbs.map(d => {const r = sr.apply(d.plays), x = sx.apply(d.cpoe), y = sy.apply(d.epa);
+    return {x1: x - r, x2: x + r, y1: y - r, y2: y + r};});
+  const hit = (a, b) => a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
+  const placed = [];
+  const order = [...qbs].sort((a, b) => b.plays - a.plays);
+  const pos = new Map();
+  for (const d of order) {
+    const x = sx.apply(d.cpoe), y = sy.apply(d.epa), r = sr.apply(d.plays);
+    const w = d.qb.length * 6.4, h = 12;
+    const cands = [
+      [0, r + 8, "middle"], [0, -r - 7, "middle"], [r + 3, 0, "start"], [-r - 3, 0, "end"],
+      [r, r + 6, "start"], [-r, r + 6, "end"], [r, -r - 5, "start"], [-r, -r - 5, "end"],
+      [0, r + 20, "middle"], [0, -r - 19, "middle"], [r + 3, 12, "start"], [-r - 3, 12, "end"],
+      [r + 3, -12, "start"], [-r - 3, -12, "end"]
+    ];
+    let best = null, bestHits = Infinity;
+    for (const [dx, dy, anchor] of cands) {
+      const cx = x + dx, cy = y + dy;
+      const x1 = anchor === "middle" ? cx - w / 2 : anchor === "start" ? cx : cx - w;
+      const box = {x1, x2: x1 + w, y1: cy - h / 2, y2: cy + h / 2};
+      if (box.x1 < opts.marginLeft || box.x2 > width - opts.marginRight || box.y1 < 0 || box.y2 > height - opts.marginBottom) continue;
+      const n = placed.filter(b => hit(b, box)).length + boxes.filter(b => hit(b, box)).length;
+      if (n < bestHits) {best = {dx, dy, anchor, box}; bestHits = n;}
+      if (n === 0) break;
+    }
+    placed.push(best.box);
+    pos.set(d.qb, best);
+  }
+  const lab = qbs.map(d => ({...d, ...pos.get(d.qb)}));
+  return Plot.plot({...opts, marks: [
+    Plot.ruleY([avgEpa], {stroke: "#AA0000", strokeDasharray: "4,4", strokeOpacity: 0.7}),
+    Plot.ruleX([avgCpoe], {stroke: "#AA0000", strokeDasharray: "4,4", strokeOpacity: 0.7}),
+    Plot.linearRegressionY(qbs, {x: "cpoe", y: "epa", stroke: "#888", ci: 0}),
+    Plot.dot(qbs, {x: "cpoe", y: "epa", r: "plays", fill: "color", stroke: "white", strokeWidth: 1, fillOpacity: 0.9}),
+    ...lab.map(d => Plot.text([d], {
+      x: "cpoe", y: "epa", text: "qb", fontSize: 11, textAnchor: d.anchor, dx: d.dx, dy: d.dy,
+      fontWeight: d.team === "SF" ? "bold" : "normal",
+      fill: d.team === "SF" ? "#AA0000" : "currentColor",
+      stroke: "white", strokeWidth: 3, paintOrder: "stroke"})),
+    Plot.tip(qbs, Plot.pointer({x: "cpoe", y: "epa",
+      title: d => `${d.qb} (${d.team})\nCPOE: ${d.cpoe > 0 ? "+" : ""}${d.cpoe.toFixed(1)}\nEPA/play: ${d.epa > 0 ? "+" : ""}${d.epa.toFixed(3)}\nPlays: ${d.plays}`}))
+  ]});
+}
+qbChart(qbs, width)
+```
+
+**Brock Purdy is in a class of his own.** His +0.317 EPA per play is more than 0.12 clear of second place (Dak Prescott, +0.196), and his +6.9 CPOE is third behind Joe Burrow (+7.6) and Drake Maye (+7.0). He is the only quarterback far above the trend line at the top of the chart.
+
+A few other things stand out:
+
+- **Burrow and Maye** are the two most accurate passers in the league, but Burrow (+0.195) is 0.12 EPA per play behind Purdy and Maye (+0.142) is 0.18 behind.
+- **The cluster near the top middle** (Prescott, Goff, Allen, Mahomes, Stroud, Love) is only slightly above average in accuracy, between +0.9 and +1.4 CPOE, but all six are well above average in EPA per play.
+- **The two New York Giants quarterbacks**, J.J. McCarthy and Jameis Winston, are well below average in accuracy (−2.4 and −6.4 CPOE). McCarthy is still above average in EPA per play (+0.090), while Winston is below it (+0.022).
+- **Daniel Jones and Kyle McCord** are in the bottom left: well below average in both.
+
+## How this is computed
+
+Data is nflverse play-by-play (nflfastR), 2026 regular season, Weeks 1-14. EPA uses the same play set as rbsdm.com: every play where the quarterback dropped back or ran, plus penalties on those plays, all downs, all quarters and all game situations. CPOE is the average over his pass attempts. Quarterbacks need at least 200 such plays to appear. The R script that produces the numbers is kept next to this post as `_qb.R`.
