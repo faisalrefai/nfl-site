@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Every qualifying NFL starter on one chart: how accurate they are against expectation, and how much value they add per play. Brock Purdy is alone in the top right.">
+
+<title>Quarterback efficiency: CPOE vs.&nbsp;EPA per play – NFL Numbers</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-67de81e92973872f83744183e72ec281.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../../theme.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/49ers-logo.svg" alt="San Francisco 49ers logo" class="navbar-logo light-content">
+    <img src="../../images/49ers-logo.svg" alt="San Francisco 49ers logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">NFL Numbers</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Quarterback efficiency: CPOE vs.&nbsp;EPA per play</h1>
+                  <div>
+        <div class="description">
+          Every qualifying NFL starter on one chart: how accurate they are against expectation, and how much value they add per play. Brock Purdy is alone in the top right.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">quarterbacks</div>
+                <div class="quarto-category">EPA</div>
+                <div class="quarto-category">CPOE</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 15, 2026 at 12:00 AM PT</p>
+      </div>
+    </div>
+    
+      <div>
+      <div class="quarto-title-meta-heading">Last updated</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">December 20, 2026 at 1:03 AM PT</p>
+      </div>
+    </div>
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+
+<p>Each dot is a quarterback, through Week 15 of the 2026 regular season (games played through December 19). Going <strong>right</strong> means more accurate than expected: completion percentage above expected (CPOE) adjusts for how hard each throw was, based on depth, distance to the receiver and pressure. Going <strong>up</strong> means more value per play: EPA per play counts the quarterback’s dropbacks (passes, sacks, scrambles), his designed runs, and penalties on those plays. Bigger dots mean more plays. The dashed red lines are the averages of the 33 qualifying quarterbacks (at least 200 plays), and the gray line is the trend across all of them. Hover over a dot for the exact numbers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="13" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 12;"><span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>qbs <span class="op">=</span> [</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"B.Purdy"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"SF"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">476</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">6.7</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.309</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#AA0000"</span>}<span class="op">,</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"D.Prescott"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"DAL"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">575</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.4</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.196</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#002244"</span>}<span class="op">,</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Burrow"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"CIN"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">570</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">7.6</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.195</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#FB4F14"</span>}<span class="op">,</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Goff"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"DET"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">500</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.187</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#0076B6"</span>}<span class="op">,</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Allen"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"BUF"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">572</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.182</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#00338D"</span>}<span class="op">,</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"P.Mahomes"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"KC"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">512</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.2</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.156</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#E31837"</span>}<span class="op">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"C.Stroud"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"HOU"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">576</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.1</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.143</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#03202F"</span>}<span class="op">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"D.Maye"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"NE"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">351</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">7.0</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.142</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#002244"</span>}<span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"T.Lawrence"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"JAX"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">478</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">2.1</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.136</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#006778"</span>}<span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"C.Williams"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"CHI"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">449</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">4.1</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.136</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#0B162A"</span>}<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Love"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"GB"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">531</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">0.9</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.135</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#203731"</span>}<span class="op">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"K.Cousins"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"LV"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">570</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">0.2</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.106</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#000000"</span>}<span class="op">,</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.McCarthy"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"NYG"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">287</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">2.4</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.090</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#0B2265"</span>}<span class="op">,</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"B.Young"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"CAR"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">542</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">2.0</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.083</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#0085CA"</span>}<span class="op">,</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"S.Darnold"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"SEA"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">362</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.5</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.079</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#002244"</span>}<span class="op">,</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"M.Stafford"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"LA"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">511</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.1</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.067</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#003594"</span>}<span class="op">,</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"B.Nix"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"DEN"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">526</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.7</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.056</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#002244"</span>}<span class="op">,</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"G.Smith"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"NYJ"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">453</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">2.7</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.047</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#003F2D"</span>}<span class="op">,</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"C.Ward"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"TEN"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">516</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.9</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.023</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#4495D2"</span>}<span class="op">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Winston"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"NYG"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">221</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">6.4</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.022</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#0B2265"</span>}<span class="op">,</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"D.Watson"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"CLE"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">448</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">1.0</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.020</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#FF3C00"</span>}<span class="op">,</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Daniels"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"WAS"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">393</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.9</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.016</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#5A1414"</span>}<span class="op">,</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Brissett"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"ARI"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">533</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.016</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#97233F"</span>}<span class="op">,</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"T.Shough"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"NO"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">523</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.3</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="fl">0.011</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#D3BC8D"</span>}<span class="op">,</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"M.Willis"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"MIA"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">292</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">4.8</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.024</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#008E97"</span>}<span class="op">,</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"B.Mayfield"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"TB"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">378</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">1.4</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.025</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#A71930"</span>}<span class="op">,</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"A.Rodgers"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"PIT"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">427</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">1.6</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.027</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#000000"</span>}<span class="op">,</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"M.Penix"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"ATL"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">326</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">5.5</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.028</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#A71930"</span>}<span class="op">,</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"K.Murray"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"MIN"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">203</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="fl">2.0</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.038</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#4F2683"</span>}<span class="op">,</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Milton"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"PHI"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">214</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">5.3</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.060</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#004C54"</span>}<span class="op">,</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"J.Herbert"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"LAC"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">514</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">2.4</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.061</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#007BC7"</span>}<span class="op">,</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"K.McCord"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"MIA"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">215</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">8.3</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.130</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#008E97"</span>}<span class="op">,</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">qb</span><span class="op">:</span> <span class="st">"D.Jones"</span><span class="op">,</span> <span class="dt">team</span><span class="op">:</span> <span class="st">"IND"</span><span class="op">,</span> <span class="dt">plays</span><span class="op">:</span> <span class="dv">421</span><span class="op">,</span> <span class="dt">cpoe</span><span class="op">:</span> <span class="op">-</span><span class="fl">6.1</span><span class="op">,</span> <span class="dt">epa</span><span class="op">:</span> <span class="op">-</span><span class="fl">0.151</span><span class="op">,</span> <span class="dt">color</span><span class="op">:</span> <span class="st">"#002C5F"</span>}</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>avgEpa <span class="op">=</span> <span class="fl">0.061</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>avgCpoe <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">qbChart</span>(qbs<span class="op">,</span> width) {</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> height <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(width <span class="op">*</span> <span class="fl">0.72</span>)<span class="op">;</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> opts <span class="op">=</span> {</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    width<span class="op">,</span> height<span class="op">,</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">55</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">marginTop</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="dt">inset</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Completion % above expected (CPOE)"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"EPA per play (passes, rushes and penalties)"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelArrow</span><span class="op">:</span> <span class="st">"none"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="dt">r</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="dv">3</span><span class="op">,</span> <span class="dv">11</span>]}</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="co">// First pass: get the scales, then place each name where it doesn't collide.</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> base <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({<span class="op">...</span>opts<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [Plot<span class="op">.</span><span class="fu">dot</span>(qbs<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"cpoe"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"epa"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="st">"plays"</span>})]})<span class="op">;</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> sx <span class="op">=</span> base<span class="op">.</span><span class="fu">scale</span>(<span class="st">"x"</span>)<span class="op">,</span> sy <span class="op">=</span> base<span class="op">.</span><span class="fu">scale</span>(<span class="st">"y"</span>)<span class="op">,</span> sr <span class="op">=</span> base<span class="op">.</span><span class="fu">scale</span>(<span class="st">"r"</span>)<span class="op">;</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> boxes <span class="op">=</span> qbs<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> {<span class="kw">const</span> r <span class="op">=</span> sr<span class="op">.</span><span class="fu">apply</span>(d<span class="op">.</span><span class="at">plays</span>)<span class="op">,</span> x <span class="op">=</span> sx<span class="op">.</span><span class="fu">apply</span>(d<span class="op">.</span><span class="at">cpoe</span>)<span class="op">,</span> y <span class="op">=</span> sy<span class="op">.</span><span class="fu">apply</span>(d<span class="op">.</span><span class="at">epa</span>)<span class="op">;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">x1</span><span class="op">:</span> x <span class="op">-</span> r<span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> x <span class="op">+</span> r<span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> y <span class="op">-</span> r<span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> y <span class="op">+</span> r}<span class="op">;</span>})<span class="op">;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> hit <span class="op">=</span> (a<span class="op">,</span> b) <span class="kw">=&gt;</span> a<span class="op">.</span><span class="at">x1</span> <span class="op">&lt;</span> b<span class="op">.</span><span class="at">x2</span> <span class="op">&amp;&amp;</span> b<span class="op">.</span><span class="at">x1</span> <span class="op">&lt;</span> a<span class="op">.</span><span class="at">x2</span> <span class="op">&amp;&amp;</span> a<span class="op">.</span><span class="at">y1</span> <span class="op">&lt;</span> b<span class="op">.</span><span class="at">y2</span> <span class="op">&amp;&amp;</span> b<span class="op">.</span><span class="at">y1</span> <span class="op">&lt;</span> a<span class="op">.</span><span class="at">y2</span><span class="op">;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> placed <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> order <span class="op">=</span> [<span class="op">...</span>qbs]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">plays</span> <span class="op">-</span> a<span class="op">.</span><span class="at">plays</span>)<span class="op">;</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pos <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> d <span class="kw">of</span> order) {</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> x <span class="op">=</span> sx<span class="op">.</span><span class="fu">apply</span>(d<span class="op">.</span><span class="at">cpoe</span>)<span class="op">,</span> y <span class="op">=</span> sy<span class="op">.</span><span class="fu">apply</span>(d<span class="op">.</span><span class="at">epa</span>)<span class="op">,</span> r <span class="op">=</span> sr<span class="op">.</span><span class="fu">apply</span>(d<span class="op">.</span><span class="at">plays</span>)<span class="op">;</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> w <span class="op">=</span> d<span class="op">.</span><span class="at">qb</span><span class="op">.</span><span class="at">length</span> <span class="op">*</span> <span class="fl">6.4</span><span class="op">,</span> h <span class="op">=</span> <span class="dv">12</span><span class="op">;</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> cands <span class="op">=</span> [</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>      [<span class="dv">0</span><span class="op">,</span> r <span class="op">+</span> <span class="dv">8</span><span class="op">,</span> <span class="st">"middle"</span>]<span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="op">-</span>r <span class="op">-</span> <span class="dv">7</span><span class="op">,</span> <span class="st">"middle"</span>]<span class="op">,</span> [r <span class="op">+</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="st">"start"</span>]<span class="op">,</span> [<span class="op">-</span>r <span class="op">-</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="st">"end"</span>]<span class="op">,</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>      [r<span class="op">,</span> r <span class="op">+</span> <span class="dv">6</span><span class="op">,</span> <span class="st">"start"</span>]<span class="op">,</span> [<span class="op">-</span>r<span class="op">,</span> r <span class="op">+</span> <span class="dv">6</span><span class="op">,</span> <span class="st">"end"</span>]<span class="op">,</span> [r<span class="op">,</span> <span class="op">-</span>r <span class="op">-</span> <span class="dv">5</span><span class="op">,</span> <span class="st">"start"</span>]<span class="op">,</span> [<span class="op">-</span>r<span class="op">,</span> <span class="op">-</span>r <span class="op">-</span> <span class="dv">5</span><span class="op">,</span> <span class="st">"end"</span>]<span class="op">,</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>      [<span class="dv">0</span><span class="op">,</span> r <span class="op">+</span> <span class="dv">20</span><span class="op">,</span> <span class="st">"middle"</span>]<span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="op">-</span>r <span class="op">-</span> <span class="dv">19</span><span class="op">,</span> <span class="st">"middle"</span>]<span class="op">,</span> [r <span class="op">+</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="st">"start"</span>]<span class="op">,</span> [<span class="op">-</span>r <span class="op">-</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="st">"end"</span>]<span class="op">,</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>      [r <span class="op">+</span> <span class="dv">3</span><span class="op">,</span> <span class="op">-</span><span class="dv">12</span><span class="op">,</span> <span class="st">"start"</span>]<span class="op">,</span> [<span class="op">-</span>r <span class="op">-</span> <span class="dv">3</span><span class="op">,</span> <span class="op">-</span><span class="dv">12</span><span class="op">,</span> <span class="st">"end"</span>]</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">;</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> best <span class="op">=</span> <span class="kw">null</span><span class="op">,</span> bestHits <span class="op">=</span> <span class="kw">Infinity</span><span class="op">;</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">const</span> [dx<span class="op">,</span> dy<span class="op">,</span> anchor] <span class="kw">of</span> cands) {</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> cx <span class="op">=</span> x <span class="op">+</span> dx<span class="op">,</span> cy <span class="op">=</span> y <span class="op">+</span> dy<span class="op">;</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> x1 <span class="op">=</span> anchor <span class="op">===</span> <span class="st">"middle"</span> <span class="op">?</span> cx <span class="op">-</span> w <span class="op">/</span> <span class="dv">2</span> <span class="op">:</span> anchor <span class="op">===</span> <span class="st">"start"</span> <span class="op">?</span> cx <span class="op">:</span> cx <span class="op">-</span> w<span class="op">;</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> box <span class="op">=</span> {x1<span class="op">,</span> <span class="dt">x2</span><span class="op">:</span> x1 <span class="op">+</span> w<span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> cy <span class="op">-</span> h <span class="op">/</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> cy <span class="op">+</span> h <span class="op">/</span> <span class="dv">2</span>}<span class="op">;</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (box<span class="op">.</span><span class="at">x1</span> <span class="op">&lt;</span> opts<span class="op">.</span><span class="at">marginLeft</span> <span class="op">||</span> box<span class="op">.</span><span class="at">x2</span> <span class="op">&gt;</span> width <span class="op">-</span> opts<span class="op">.</span><span class="at">marginRight</span> <span class="op">||</span> box<span class="op">.</span><span class="at">y1</span> <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> box<span class="op">.</span><span class="at">y2</span> <span class="op">&gt;</span> height <span class="op">-</span> opts<span class="op">.</span><span class="at">marginBottom</span>) <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> n <span class="op">=</span> placed<span class="op">.</span><span class="fu">filter</span>(b <span class="kw">=&gt;</span> <span class="fu">hit</span>(b<span class="op">,</span> box))<span class="op">.</span><span class="at">length</span> <span class="op">+</span> boxes<span class="op">.</span><span class="fu">filter</span>(b <span class="kw">=&gt;</span> <span class="fu">hit</span>(b<span class="op">,</span> box))<span class="op">.</span><span class="at">length</span><span class="op">;</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (n <span class="op">&lt;</span> bestHits) {best <span class="op">=</span> {dx<span class="op">,</span> dy<span class="op">,</span> anchor<span class="op">,</span> box}<span class="op">;</span> bestHits <span class="op">=</span> n<span class="op">;</span>}</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (n <span class="op">===</span> <span class="dv">0</span>) <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>    placed<span class="op">.</span><span class="fu">push</span>(best<span class="op">.</span><span class="at">box</span>)<span class="op">;</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>    pos<span class="op">.</span><span class="fu">set</span>(d<span class="op">.</span><span class="at">qb</span><span class="op">,</span> best)<span class="op">;</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lab <span class="op">=</span> qbs<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="op">...</span>d<span class="op">,</span> <span class="op">...</span>pos<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">qb</span>)}))<span class="op">;</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({<span class="op">...</span>opts<span class="op">,</span> <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([avgEpa]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#AA0000"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4,4"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.7</span>})<span class="op">,</span></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>([avgCpoe]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"#AA0000"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4,4"</span><span class="op">,</span> <span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.7</span>})<span class="op">,</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">linearRegressionY</span>(qbs<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"cpoe"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"epa"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#888"</span><span class="op">,</span> <span class="dt">ci</span><span class="op">:</span> <span class="dv">0</span>})<span class="op">,</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(qbs<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"cpoe"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"epa"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="st">"plays"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"color"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.9</span>})<span class="op">,</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>    <span class="op">...</span>lab<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> Plot<span class="op">.</span><span class="fu">text</span>([d]<span class="op">,</span> {</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> <span class="st">"cpoe"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"epa"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"qb"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> d<span class="op">.</span><span class="at">anchor</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> d<span class="op">.</span><span class="at">dx</span><span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> d<span class="op">.</span><span class="at">dy</span><span class="op">,</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fontWeight</span><span class="op">:</span> d<span class="op">.</span><span class="at">team</span> <span class="op">===</span> <span class="st">"SF"</span> <span class="op">?</span> <span class="st">"bold"</span> <span class="op">:</span> <span class="st">"normal"</span><span class="op">,</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> d<span class="op">.</span><span class="at">team</span> <span class="op">===</span> <span class="st">"SF"</span> <span class="op">?</span> <span class="st">"#AA0000"</span> <span class="op">:</span> <span class="st">"currentColor"</span><span class="op">,</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">paintOrder</span><span class="op">:</span> <span class="st">"stroke"</span>}))<span class="op">,</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(qbs<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"cpoe"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"epa"</span><span class="op">,</span></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">qb</span><span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span>d<span class="op">.</span><span class="at">team</span><span class="sc">}</span><span class="vs">)</span><span class="sc">\n</span><span class="vs">CPOE: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">cpoe</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"+"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}${</span>d<span class="op">.</span><span class="at">cpoe</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}\n</span><span class="vs">EPA/play: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">epa</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"+"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}${</span>d<span class="op">.</span><span class="at">epa</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}\n</span><span class="vs">Plays: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">plays</span><span class="sc">}</span><span class="vs">`</span>}))</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>  ]})<span class="op">;</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="fu">qbChart</span>(qbs<span class="op">,</span> width)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p><strong>Brock Purdy is in a class of his own.</strong> His +0.309 EPA per play is more than 0.11 clear of second place (Dak Prescott, +0.196), and his +6.7 CPOE is third behind Joe Burrow (+7.6) and Drake Maye (+7.0). He is the only quarterback far above the trend line at the top of the chart.</p>
+<p>A few other things stand out:</p>
+<ul>
+<li><strong>Burrow and Maye</strong> are the two most accurate passers in the league, but Burrow (+0.195) is 0.11 EPA per play behind Purdy and Maye (+0.142) is 0.17 behind.</li>
+<li><strong>The cluster near the top middle</strong> (Prescott, Goff, Allen, Mahomes, Stroud, Love) is only slightly above average in accuracy, between +0.9 and +1.4 CPOE, but all six are well above average in EPA per play.</li>
+<li><strong>The two New York Giants quarterbacks</strong>, J.J. McCarthy and Jameis Winston, are well below average in accuracy (−2.4 and −6.4 CPOE). McCarthy is still above average in EPA per play (+0.090), while Winston is below it (+0.022).</li>
+<li><strong>Daniel Jones and Kyle McCord</strong> are in the bottom left: well below average in both.</li>
+</ul>
+<section id="how-this-is-computed" class="level2">
+<h2 class="anchored" data-anchor-id="how-this-is-computed">How this is computed</h2>
+<p>Data is nflverse play-by-play (nflfastR), 2026 regular season, Weeks 1-15 (the three Week 15 games played by December 19, including the 49ers’ win at the Chargers). EPA uses the same play set as rbsdm.com: every play where the quarterback dropped back or ran, plus penalties on those plays, all downs, all quarters and all game situations. CPOE is the average over his pass attempts. Quarterbacks need at least 200 such plays to appear. The R script that produces the numbers is kept next to this post as <code>_qb.R</code>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InFicyA9IFtcbiAge3FiOiBcIkIuUHVyZHlcIiwgdGVhbTogXCJTRlwiLCBwbGF5czogNDc2LCBjcG9lOiA2LjcsIGVwYTogMC4zMDksIGNvbG9yOiBcIiNBQTAwMDBcIn0sXG4gIHtxYjogXCJELlByZXNjb3R0XCIsIHRlYW06IFwiREFMXCIsIHBsYXlzOiA1NzUsIGNwb2U6IDEuNCwgZXBhOiAwLjE5NiwgY29sb3I6IFwiIzAwMjI0NFwifSxcbiAge3FiOiBcIkouQnVycm93XCIsIHRlYW06IFwiQ0lOXCIsIHBsYXlzOiA1NzAsIGNwb2U6IDcuNiwgZXBhOiAwLjE5NSwgY29sb3I6IFwiI0ZCNEYxNFwifSxcbiAge3FiOiBcIkouR29mZlwiLCB0ZWFtOiBcIkRFVFwiLCBwbGF5czogNTAwLCBjcG9lOiAxLjIsIGVwYTogMC4xODcsIGNvbG9yOiBcIiMwMDc2QjZcIn0sXG4gIHtxYjogXCJKLkFsbGVuXCIsIHRlYW06IFwiQlVGXCIsIHBsYXlzOiA1NzIsIGNwb2U6IDEuMiwgZXBhOiAwLjE4MiwgY29sb3I6IFwiIzAwMzM4RFwifSxcbiAge3FiOiBcIlAuTWFob21lc1wiLCB0ZWFtOiBcIktDXCIsIHBsYXlzOiA1MTIsIGNwb2U6IDEuMiwgZXBhOiAwLjE1NiwgY29sb3I6IFwiI0UzMTgzN1wifSxcbiAge3FiOiBcIkMuU3Ryb3VkXCIsIHRlYW06IFwiSE9VXCIsIHBsYXlzOiA1NzYsIGNwb2U6IDEuMSwgZXBhOiAwLjE0MywgY29sb3I6IFwiIzAzMjAyRlwifSxcbiAge3FiOiBcIkQuTWF5ZVwiLCB0ZWFtOiBcIk5FXCIsIHBsYXlzOiAzNTEsIGNwb2U6IDcuMCwgZXBhOiAwLjE0MiwgY29sb3I6IFwiIzAwMjI0NFwifSxcbiAge3FiOiBcIlQuTGF3cmVuY2VcIiwgdGVhbTogXCJKQVhcIiwgcGxheXM6IDQ3OCwgY3BvZTogMi4xLCBlcGE6IDAuMTM2LCBjb2xvcjogXCIjMDA2Nzc4XCJ9LFxuICB7cWI6IFwiQy5XaWxsaWFtc1wiLCB0ZWFtOiBcIkNISVwiLCBwbGF5czogNDQ5LCBjcG9lOiA0LjEsIGVwYTogMC4xMzYsIGNvbG9yOiBcIiMwQjE2MkFcIn0sXG4gIHtxYjogXCJKLkxvdmVcIiwgdGVhbTogXCJHQlwiLCBwbGF5czogNTMxLCBjcG9lOiAwLjksIGVwYTogMC4xMzUsIGNvbG9yOiBcIiMyMDM3MzFcIn0sXG4gIHtxYjogXCJLLkNvdXNpbnNcIiwgdGVhbTogXCJMVlwiLCBwbGF5czogNTcwLCBjcG9lOiAwLjIsIGVwYTogMC4xMDYsIGNvbG9yOiBcIiMwMDAwMDBcIn0sXG4gIHtxYjogXCJKLk1jQ2FydGh5XCIsIHRlYW06IFwiTllHXCIsIHBsYXlzOiAyODcsIGNwb2U6IC0yLjQsIGVwYTogMC4wOTAsIGNvbG9yOiBcIiMwQjIyNjVcIn0sXG4gIHtxYjogXCJCLllvdW5nXCIsIHRlYW06IFwiQ0FSXCIsIHBsYXlzOiA1NDIsIGNwb2U6IDIuMCwgZXBhOiAwLjA4MywgY29sb3I6IFwiIzAwODVDQVwifSxcbiAge3FiOiBcIlMuRGFybm9sZFwiLCB0ZWFtOiBcIlNFQVwiLCBwbGF5czogMzYyLCBjcG9lOiAxLjUsIGVwYTogMC4wNzksIGNvbG9yOiBcIiMwMDIyNDRcIn0sXG4gIHtxYjogXCJNLlN0YWZmb3JkXCIsIHRlYW06IFwiTEFcIiwgcGxheXM6IDUxMSwgY3BvZTogLTAuMSwgZXBhOiAwLjA2NywgY29sb3I6IFwiIzAwMzU5NFwifSxcbiAge3FiOiBcIkIuTml4XCIsIHRlYW06IFwiREVOXCIsIHBsYXlzOiA1MjYsIGNwb2U6IC0wLjcsIGVwYTogMC4wNTYsIGNvbG9yOiBcIiMwMDIyNDRcIn0sXG4gIHtxYjogXCJHLlNtaXRoXCIsIHRlYW06IFwiTllKXCIsIHBsYXlzOiA0NTMsIGNwb2U6IDIuNywgZXBhOiAwLjA0NywgY29sb3I6IFwiIzAwM0YyRFwifSxcbiAge3FiOiBcIkMuV2FyZFwiLCB0ZWFtOiBcIlRFTlwiLCBwbGF5czogNTE2LCBjcG9lOiAxLjksIGVwYTogMC4wMjMsIGNvbG9yOiBcIiM0NDk1RDJcIn0sXG4gIHtxYjogXCJKLldpbnN0b25cIiwgdGVhbTogXCJOWUdcIiwgcGxheXM6IDIyMSwgY3BvZTogLTYuNCwgZXBhOiAwLjAyMiwgY29sb3I6IFwiIzBCMjI2NVwifSxcbiAge3FiOiBcIkQuV2F0c29uXCIsIHRlYW06IFwiQ0xFXCIsIHBsYXlzOiA0NDgsIGNwb2U6IC0xLjAsIGVwYTogMC4wMjAsIGNvbG9yOiBcIiNGRjNDMDBcIn0sXG4gIHtxYjogXCJKLkRhbmllbHNcIiwgdGVhbTogXCJXQVNcIiwgcGxheXM6IDM5MywgY3BvZTogMS45LCBlcGE6IDAuMDE2LCBjb2xvcjogXCIjNUExNDE0XCJ9LFxuICB7cWI6IFwiSi5Ccmlzc2V0dFwiLCB0ZWFtOiBcIkFSSVwiLCBwbGF5czogNTMzLCBjcG9lOiAtMC41LCBlcGE6IDAuMDE2LCBjb2xvcjogXCIjOTcyMzNGXCJ9LFxuICB7cWI6IFwiVC5TaG91Z2hcIiwgdGVhbTogXCJOT1wiLCBwbGF5czogNTIzLCBjcG9lOiAtMC4zLCBlcGE6IDAuMDExLCBjb2xvcjogXCIjRDNCQzhEXCJ9LFxuICB7cWI6IFwiTS5XaWxsaXNcIiwgdGVhbTogXCJNSUFcIiwgcGxheXM6IDI5MiwgY3BvZTogLTQuOCwgZXBhOiAtMC4wMjQsIGNvbG9yOiBcIiMwMDhFOTdcIn0sXG4gIHtxYjogXCJCLk1heWZpZWxkXCIsIHRlYW06IFwiVEJcIiwgcGxheXM6IDM3OCwgY3BvZTogMS40LCBlcGE6IC0wLjAyNSwgY29sb3I6IFwiI0E3MTkzMFwifSxcbiAge3FiOiBcIkEuUm9kZ2Vyc1wiLCB0ZWFtOiBcIlBJVFwiLCBwbGF5czogNDI3LCBjcG9lOiAtMS42LCBlcGE6IC0wLjAyNywgY29sb3I6IFwiIzAwMDAwMFwifSxcbiAge3FiOiBcIk0uUGVuaXhcIiwgdGVhbTogXCJBVExcIiwgcGxheXM6IDMyNiwgY3BvZTogLTUuNSwgZXBhOiAtMC4wMjgsIGNvbG9yOiBcIiNBNzE5MzBcIn0sXG4gIHtxYjogXCJLLk11cnJheVwiLCB0ZWFtOiBcIk1JTlwiLCBwbGF5czogMjAzLCBjcG9lOiAyLjAsIGVwYTogLTAuMDM4LCBjb2xvcjogXCIjNEYyNjgzXCJ9LFxuICB7cWI6IFwiSi5NaWx0b25cIiwgdGVhbTogXCJQSElcIiwgcGxheXM6IDIxNCwgY3BvZTogLTUuMywgZXBhOiAtMC4wNjAsIGNvbG9yOiBcIiMwMDRDNTRcIn0sXG4gIHtxYjogXCJKLkhlcmJlcnRcIiwgdGVhbTogXCJMQUNcIiwgcGxheXM6IDUxNCwgY3BvZTogLTIuNCwgZXBhOiAtMC4wNjEsIGNvbG9yOiBcIiMwMDdCQzdcIn0sXG4gIHtxYjogXCJLLk1jQ29yZFwiLCB0ZWFtOiBcIk1JQVwiLCBwbGF5czogMjE1LCBjcG9lOiAtOC4zLCBlcGE6IC0wLjEzMCwgY29sb3I6IFwiIzAwOEU5N1wifSxcbiAge3FiOiBcIkQuSm9uZXNcIiwgdGVhbTogXCJJTkRcIiwgcGxheXM6IDQyMSwgY3BvZTogLTYuMSwgZXBhOiAtMC4xNTEsIGNvbG9yOiBcIiMwMDJDNUZcIn1cbl1cbmF2Z0VwYSA9IDAuMDYxXG5hdmdDcG9lID0gMC4xXG5mdW5jdGlvbiBxYkNoYXJ0KHFicywgd2lkdGgpIHtcbiAgY29uc3QgaGVpZ2h0ID0gTWF0aC5yb3VuZCh3aWR0aCAqIDAuNzIpO1xuICBjb25zdCBvcHRzID0ge1xuICAgIHdpZHRoLCBoZWlnaHQsXG4gICAgbWFyZ2luTGVmdDogNTUsIG1hcmdpbkJvdHRvbTogNDUsIG1hcmdpblJpZ2h0OiAyMCwgbWFyZ2luVG9wOiAyMCxcbiAgICBpbnNldDogMjAsXG4gICAgeDoge2xhYmVsOiBcIkNvbXBsZXRpb24gJSBhYm92ZSBleHBlY3RlZCAoQ1BPRSlcIiwgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsIGxhYmVsQXJyb3c6IFwibm9uZVwiLCBncmlkOiB0cnVlfSxcbiAgICB5OiB7bGFiZWw6IFwiRVBBIHBlciBwbGF5IChwYXNzZXMsIHJ1c2hlcyBhbmQgcGVuYWx0aWVzKVwiLCBsYWJlbEFuY2hvcjogXCJjZW50ZXJcIiwgbGFiZWxBcnJvdzogXCJub25lXCIsIGdyaWQ6IHRydWV9LFxuICAgIHI6IHtyYW5nZTogWzMsIDExXX1cbiAgfTtcbiAgLy8gRmlyc3QgcGFzczogZ2V0IHRoZSBzY2FsZXMsIHRoZW4gcGxhY2UgZWFjaCBuYW1lIHdoZXJlIGl0IGRvZXNuJ3QgY29sbGlkZS5cbiAgY29uc3QgYmFzZSA9IFBsb3QucGxvdCh7Li4ub3B0cywgbWFya3M6IFtQbG90LmRvdChxYnMsIHt4OiBcImNwb2VcIiwgeTogXCJlcGFcIiwgcjogXCJwbGF5c1wifSldfSk7XG4gIGNvbnN0IHN4ID0gYmFzZS5zY2FsZShcInhcIiksIHN5ID0gYmFzZS5zY2FsZShcInlcIiksIHNyID0gYmFzZS5zY2FsZShcInJcIik7XG4gIGNvbnN0IGJveGVzID0gcWJzLm1hcChkID0+IHtjb25zdCByID0gc3IuYXBwbHkoZC5wbGF5cyksIHggPSBzeC5hcHBseShkLmNwb2UpLCB5ID0gc3kuYXBwbHkoZC5lcGEpO1xuICAgIHJldHVybiB7eDE6IHggLSByLCB4MjogeCArIHIsIHkxOiB5IC0gciwgeTI6IHkgKyByfTt9KTtcbiAgY29uc3QgaGl0ID0gKGEsIGIpID0+IGEueDEgPCBiLngyICYmIGIueDEgPCBhLngyICYmIGEueTEgPCBiLnkyICYmIGIueTEgPCBhLnkyO1xuICBjb25zdCBwbGFjZWQgPSBbXTtcbiAgY29uc3Qgb3JkZXIgPSBbLi4ucWJzXS5zb3J0KChhLCBiKSA9PiBiLnBsYXlzIC0gYS5wbGF5cyk7XG4gIGNvbnN0IHBvcyA9IG5ldyBNYXAoKTtcbiAgZm9yIChjb25zdCBkIG9mIG9yZGVyKSB7XG4gICAgY29uc3QgeCA9IHN4LmFwcGx5KGQuY3BvZSksIHkgPSBzeS5hcHBseShkLmVwYSksIHIgPSBzci5hcHBseShkLnBsYXlzKTtcbiAgICBjb25zdCB3ID0gZC5xYi5sZW5ndGggKiA2LjQsIGggPSAxMjtcbiAgICBjb25zdCBjYW5kcyA9IFtcbiAgICAgIFswLCByICsgOCwgXCJtaWRkbGVcIl0sIFswLCAtciAtIDcsIFwibWlkZGxlXCJdLCBbciArIDMsIDAsIFwic3RhcnRcIl0sIFstciAtIDMsIDAsIFwiZW5kXCJdLFxuICAgICAgW3IsIHIgKyA2LCBcInN0YXJ0XCJdLCBbLXIsIHIgKyA2LCBcImVuZFwiXSwgW3IsIC1yIC0gNSwgXCJzdGFydFwiXSwgWy1yLCAtciAtIDUsIFwiZW5kXCJdLFxuICAgICAgWzAsIHIgKyAyMCwgXCJtaWRkbGVcIl0sIFswLCAtciAtIDE5LCBcIm1pZGRsZVwiXSwgW3IgKyAzLCAxMiwgXCJzdGFydFwiXSwgWy1yIC0gMywgMTIsIFwiZW5kXCJdLFxuICAgICAgW3IgKyAzLCAtMTIsIFwic3RhcnRcIl0sIFstciAtIDMsIC0xMiwgXCJlbmRcIl1cbiAgICBdO1xuICAgIGxldCBiZXN0ID0gbnVsbCwgYmVzdEhpdHMgPSBJbmZpbml0eTtcbiAgICBmb3IgKGNvbnN0IFtkeCwgZHksIGFuY2hvcl0gb2YgY2FuZHMpIHtcbiAgICAgIGNvbnN0IGN4ID0geCArIGR4LCBjeSA9IHkgKyBkeTtcbiAgICAgIGNvbnN0IHgxID0gYW5jaG9yID09PSBcIm1pZGRsZVwiID8gY3ggLSB3IC8gMiA6IGFuY2hvciA9PT0gXCJzdGFydFwiID8gY3ggOiBjeCAtIHc7XG4gICAgICBjb25zdCBib3ggPSB7eDEsIHgyOiB4MSArIHcsIHkxOiBjeSAtIGggLyAyLCB5MjogY3kgKyBoIC8gMn07XG4gICAgICBpZiAoYm94LngxIDwgb3B0cy5tYXJnaW5MZWZ0IHx8IGJveC54MiA+IHdpZHRoIC0gb3B0cy5tYXJnaW5SaWdodCB8fCBib3gueTEgPCAwIHx8IGJveC55MiA+IGhlaWdodCAtIG9wdHMubWFyZ2luQm90dG9tKSBjb250aW51ZTtcbiAgICAgIGNvbnN0IG4gPSBwbGFjZWQuZmlsdGVyKGIgPT4gaGl0KGIsIGJveCkpLmxlbmd0aCArIGJveGVzLmZpbHRlcihiID0+IGhpdChiLCBib3gpKS5sZW5ndGg7XG4gICAgICBpZiAobiA8IGJlc3RIaXRzKSB7YmVzdCA9IHtkeCwgZHksIGFuY2hvciwgYm94fTsgYmVzdEhpdHMgPSBuO31cbiAgICAgIGlmIChuID09PSAwKSBicmVhaztcbiAgICB9XG4gICAgcGxhY2VkLnB1c2goYmVzdC5ib3gpO1xuICAgIHBvcy5zZXQoZC5xYiwgYmVzdCk7XG4gIH1cbiAgY29uc3QgbGFiID0gcWJzLm1hcChkID0+ICh7Li4uZCwgLi4ucG9zLmdldChkLnFiKX0pKTtcbiAgcmV0dXJuIFBsb3QucGxvdCh7Li4ub3B0cywgbWFya3M6IFtcbiAgICBQbG90LnJ1bGVZKFthdmdFcGFdLCB7c3Ryb2tlOiBcIiNBQTAwMDBcIiwgc3Ryb2tlRGFzaGFycmF5OiBcIjQsNFwiLCBzdHJva2VPcGFjaXR5OiAwLjd9KSxcbiAgICBQbG90LnJ1bGVYKFthdmdDcG9lXSwge3N0cm9rZTogXCIjQUEwMDAwXCIsIHN0cm9rZURhc2hhcnJheTogXCI0LDRcIiwgc3Ryb2tlT3BhY2l0eTogMC43fSksXG4gICAgUGxvdC5saW5lYXJSZWdyZXNzaW9uWShxYnMsIHt4OiBcImNwb2VcIiwgeTogXCJlcGFcIiwgc3Ryb2tlOiBcIiM4ODhcIiwgY2k6IDB9KSxcbiAgICBQbG90LmRvdChxYnMsIHt4OiBcImNwb2VcIiwgeTogXCJlcGFcIiwgcjogXCJwbGF5c1wiLCBmaWxsOiBcImNvbG9yXCIsIHN0cm9rZTogXCJ3aGl0ZVwiLCBzdHJva2VXaWR0aDogMSwgZmlsbE9wYWNpdHk6IDAuOX0pLFxuICAgIC4uLmxhYi5tYXAoZCA9PiBQbG90LnRleHQoW2RdLCB7XG4gICAgICB4OiBcImNwb2VcIiwgeTogXCJlcGFcIiwgdGV4dDogXCJxYlwiLCBmb250U2l6ZTogMTEsIHRleHRBbmNob3I6IGQuYW5jaG9yLCBkeDogZC5keCwgZHk6IGQuZHksXG4gICAgICBmb250V2VpZ2h0OiBkLnRlYW0gPT09IFwiU0ZcIiA/IFwiYm9sZFwiIDogXCJub3JtYWxcIixcbiAgICAgIGZpbGw6IGQudGVhbSA9PT0gXCJTRlwiID8gXCIjQUEwMDAwXCIgOiBcImN1cnJlbnRDb2xvclwiLFxuICAgICAgc3Ryb2tlOiBcIndoaXRlXCIsIHN0cm9rZVdpZHRoOiAzLCBwYWludE9yZGVyOiBcInN0cm9rZVwifSkpLFxuICAgIFBsb3QudGlwKHFicywgUGxvdC5wb2ludGVyKHt4OiBcImNwb2VcIiwgeTogXCJlcGFcIixcbiAgICAgIHRpdGxlOiBkID0+IGAke2QucWJ9ICgke2QudGVhbX0pXFxuQ1BPRTogJHtkLmNwb2UgPiAwID8gXCIrXCIgOiBcIlwifSR7ZC5jcG9lLnRvRml4ZWQoMSl9XFxuRVBBL3BsYXk6ICR7ZC5lcGEgPiAwID8gXCIrXCIgOiBcIlwifSR7ZC5lcGEudG9GaXhlZCgzKX1cXG5QbGF5czogJHtkLnBsYXlzfWB9KSlcbiAgXX0pO1xufVxucWJDaGFydChxYnMsIHdpZHRoKVxuIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../posts/2026-12-15-qb-efficiency";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
