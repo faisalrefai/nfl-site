@@ -6,17 +6,17 @@ home-section: offense
 categories: [49ers, offense, EPA]
 ---
 
-Through thirteen games, the 49ers offense is the best in the NFL by almost every team measure. It averages **+0.191 EPA per play**, **1st** in the league and well clear of 2nd-place Detroit (+0.128). It's also 1st in **points per game (30.5)**, **success rate (52.6%)**, **yards per play (6.7)**, **3rd-down conversions (51.7%)** and **red zone touchdowns (37 on 47 trips, 78.7%)**.
+Through fourteen games, the 49ers offense is the best in the NFL by almost every team measure. It averages **+0.185 EPA per play**, **1st** in the league and well clear of 2nd-place Detroit (+0.128). It's also 1st in **points per game (30.5)**, **success rate (52.0%)**, **yards per play (6.6)**, **3rd-down conversions (50.9%)** and **red zone touchdowns (40 on 52 trips, 76.9%)**.
 
-The passing game does most of the work: +0.306 EPA per dropback, 1st in the league. The run game is good but not dominant at +0.042 EPA per rush, 4th. Ball security and protection are both top five, with 10 giveaways and a 4.4% sack rate allowed.
+The passing game does most of the work: +0.301 EPA per dropback, 1st in the league. The run game is good but not dominant at +0.035 EPA per rush, 6th. Protection is top five, with a 4.5% sack rate allowed (4th), and ball security is solid at 12 giveaways, 9th in the league.
 
-Only two games came in below zero, both against Seattle: at Seattle in Week 5 (−0.084) and at home in Week 12 (−0.030). The best were at Dallas (+0.450, 46 points), against Arizona (+0.429) and against Miami (+0.398). Sunday's 27-12 win over the Rams was close to the season norm at +0.168 EPA per play, with no giveaways and just one sack allowed.
+Only two games came in below zero, both against Seattle: at Seattle in Week 5 (−0.084) and at home in Week 12 (−0.030). The best were at Dallas (+0.450, 46 points), against Arizona (+0.429) and against Miami (+0.398). Thursday night's 31-21 win at the Chargers was a bit below the season norm at +0.117 EPA per play. Purdy's passing was strong (+0.250 EPA per dropback), but the run game was slightly negative (−0.041 per rush) and the offense gave the ball away twice, on an interception and a strip sack. That dropped the 49ers from 4th to 9th in giveaways per game.
 
 ## Game by game
 
 | Week | Opponent | Points | Plays | EPA/play | Success % | Yards/play | EPA/dropback | EPA/rush | 3rd down % | Red zone TDs | Sacks allowed | Giveaways |
 |:-----|:---------|------:|------:|---------:|----------:|------:|-------:|-------:|-----------:|------------:|------:|----------:|
-| **Season** | | **396** | **762** | **+0.191** | **52.6%** | **6.7** | **+0.306** | **+0.042** | **51.7%** | **37/47** | **19** | **10** |
+| **Season** | | **427** | **830** | **+0.185** | **52.0%** | **6.6** | **+0.301** | **+0.035** | **50.9%** | **40/52** | **21** | **12** |
 | 1  | @LA  | 27 | 64 | +0.163 | 56.2% | 5.9 | +0.207 | +0.107 | 58.3% | 2/3 | 0 | 1 |
 | 2  | MIA  | 35 | 47 | +0.398 | 61.7% | 8.2 | +0.883 | −0.153 | 71.4% | 5/5 | 0 | 0 |
 | 3  | ARI  | 36 | 49 | +0.429 | 55.1% | 8.9 | +0.723 | +0.036 | 62.5% | 3/3 | 0 | 0 |
@@ -30,6 +30,7 @@ Only two games came in below zero, both against Seattle: at Seattle in Week 5 (�
 | 12 | SEA  | 20 | 62 | −0.030 | 40.3% | 5.1 | +0.031 | −0.120 | 42.9% | 2/4 | 1 | 1 |
 | 13 | @NYG | 33 | 62 | +0.293 | 54.8% | 7.1 | +0.433 | +0.072 | 63.6% | 4/6 | 3 | 0 |
 | 14 | LA   | 27 | 60 | +0.168 | 55.0% | 6.0 | +0.238 | +0.084 | 53.8% | 2/3 | 1 | 0 |
+| 15 | @LAC | 31 | 68 | +0.117 | 45.6% | 6.4 | +0.250 | −0.041 | 41.7% | 3/5 | 2 | 2 |
 
 ```{ojs}
 //| echo: false
@@ -38,7 +39,7 @@ games = [
   {g: "4 DEN", epa: 0.109}, {g: "5 @SEA", epa: -0.084}, {g: "6 WAS", epa: 0.171},
   {g: "7 @ATL", epa: 0.028}, {g: "9 LV", epa: 0.160}, {g: "10 @DAL", epa: 0.450},
   {g: "11 MIN", epa: 0.329}, {g: "12 SEA", epa: -0.030}, {g: "13 @NYG", epa: 0.293},
-  {g: "14 LA", epa: 0.168}
+  {g: "14 LA", epa: 0.168}, {g: "15 @LAC", epa: 0.117}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -53,7 +54,7 @@ Plot.plot({
       tip: true
     }),
     Plot.ruleY([0.014], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: "14 LA", y: 0.014}], {x: "x", y: "y", text: () => "NFL average +0.014", dy: -8, textAnchor: "end"}),
+    Plot.text([{x: "15 @LAC", y: 0.014}], {x: "x", y: "y", text: () => "NFL average +0.014", dy: -8, textAnchor: "end"}),
     Plot.ruleY([0])
   ]
 })
@@ -64,15 +65,15 @@ Plot.plot({
 | Metric | 49ers | NFL average | 49ers' rank (of 32) |
 |:-------|------:|------------:|--------------------:|
 | Points per game        | 30.5   | 23.2   | 1st |
-| EPA/play               | +0.191 | +0.014 | 1st |
-| Success rate           | 52.6%  | 44.3%  | 1st |
-| Yards per play         | 6.7    | 5.4    | 1st |
-| EPA/dropback           | +0.306 | +0.045 | 1st |
-| EPA/rush               | +0.042 | −0.034 | 4th |
-| 3rd-down conversion %  | 51.7%  | 39.5%  | 1st |
-| Red zone TD %          | 78.7%  | 59.2%  | 1st |
-| Sack rate allowed      | 4.4%   | 6.6%   | 4th |
-| Giveaways per game     | 0.77   | 1.18   | 4th |
+| EPA/play               | +0.185 | +0.014 | 1st |
+| Success rate           | 52.0%  | 44.3%  | 1st |
+| Yards per play         | 6.6    | 5.5    | 1st |
+| EPA/dropback           | +0.301 | +0.047 | 1st |
+| EPA/rush               | +0.035 | −0.035 | 6th |
+| 3rd-down conversion %  | 50.9%  | 39.5%  | 1st |
+| Red zone TD %          | 76.9%  | 59.2%  | 1st |
+| Sack rate allowed      | 4.5%   | 6.6%   | 4th |
+| Giveaways per game     | 0.86   | 1.18   | 9th |
 
 Rank 1 is the best offense: the highest number for everything except sack rate and giveaways, where lowest is best. The NFL average pools every play and drive in the league and computes the metric once. See how all 32 offenses compare in [EPA per play, all 32 offenses](../2026-12-15-offense-epa-all-teams/index.qmd).
 
@@ -80,16 +81,16 @@ Rank 1 is the best offense: the highest number for everything except sack rate a
 
 | QB alignment | Play | Plays | Share | Yards/play | EPA/play | Success % | NFL EPA/play |
 |:-------------|:-----|------:|------:|-----------:|---------:|----------:|-------------:|
-| Shotgun      | Pass | 308 | 40% | 8.3 | +0.331 | 54% | +0.038 |
-| Under center | Run  | 250 | 33% | 4.6 | +0.063 | 49% | −0.022 |
-| Under center | Pass | 124 | 16% | 7.8 | +0.243 | 63% | +0.075 |
-| Shotgun      | Run  |  80 | 10% | 5.0 | −0.025 | 44% | −0.055 |
+| Shotgun      | Pass | 337 | 41% | 8.5 | +0.342 | 55% | +0.040 |
+| Under center | Run  | 274 | 33% | 4.4 | +0.050 | 47% | −0.023 |
+| Under center | Pass | 132 | 16% | 7.5 | +0.198 | 62% | +0.074 |
+| Shotgun      | Run  |  87 | 10% | 5.1 | −0.014 | 43% | −0.057 |
 
-The 49ers line up in shotgun on 50.9% of snaps, well below the NFL's 62.2%. Every one of the four combinations beats the league average, and passing from shotgun is the most productive at +0.331 EPA per play. The only below-zero group is running from shotgun, which they use sparingly. Under-center passes have the highest success rate at 63%.
+The 49ers line up in shotgun on 51.1% of snaps, well below the NFL's 62.2%. Every one of the four combinations beats the league average, and passing from shotgun is the most productive at +0.342 EPA per play. The only below-zero group is running from shotgun, which they use sparingly. Under-center passes have the highest success rate at 62%.
 
 ## Notes
 
-- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 14 (the 49ers' win over the Rams on December 13). League comparisons include every game nflverse had posted by then. The 49ers had their bye in Week 8.
+- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through the 49ers' Week 15 game (their win at the Chargers on Thursday, December 17). League comparisons include every game nflverse had posted through Saturday, December 19, so most teams have played 13 games and a few have played 14. The 49ers had their bye in Week 8.
 - Plays are 49ers pass and run plays, including sacks and scrambles. Two-point tries and plays wiped out by penalties are left out. Dropbacks are pass attempts, sacks and scrambles.
 - Success rate is the share of plays with positive EPA. Yards per play counts sacks as negative yards and incompletions as zero.
 - A 3rd down counts as converted if the offense gained a first down or scored, including through a defensive penalty.
