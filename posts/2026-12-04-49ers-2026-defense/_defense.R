@@ -1,12 +1,13 @@
 # 49ers 2026 defense: season, game-by-game, and NFL comparison.
-# Data: nflverse play-by-play (nflfastR), 2026 regular season through Week 14.
-# Usage: Rscript _defense.R path/to/play_by_play_2026.csv
+# Data: nflverse play-by-play (nflfastR), 2026 regular season.
+# Usage: Rscript _defense.R path/to/play_by_play_2026.csv [last_week]
 #   (download from https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz)
 library(data.table)
 
 args <- commandArgs(trailingOnly = TRUE)
 pbp <- fread(args[1])
-pbp <- pbp[season_type == "REG" & week <= 14]
+last_week <- if (length(args) >= 2) as.integer(args[2]) else 99L
+pbp <- pbp[season_type == "REG" & week <= last_week]
 
 # Scrimmage plays: real pass or run plays, no two-point tries, no penalties that wiped the play
 plays <- pbp[play_type %in% c("pass", "run") & two_point_attempt == 0 & !is.na(epa) & !is.na(defteam)]

@@ -6,27 +6,27 @@ home-section: nfl
 categories: [quarterbacks, EPA, CPOE]
 ---
 
-Each dot is a quarterback, through Week 14 of the 2026 regular season. Going **right** means more accurate than expected: completion percentage above expected (CPOE) adjusts for how hard each throw was, based on depth, distance to the receiver and pressure. Going **up** means more value per play: EPA per play counts the quarterback's dropbacks (passes, sacks, scrambles), his designed runs, and penalties on those plays. Bigger dots mean more plays. The dashed red lines are the averages of the 32 qualifying quarterbacks (at least 200 plays), and the gray line is the trend across all of them. Hover over a dot for the exact numbers.
+Each dot is a quarterback, through Week 15 of the 2026 regular season (games played through December 19). Going **right** means more accurate than expected: completion percentage above expected (CPOE) adjusts for how hard each throw was, based on depth, distance to the receiver and pressure. Going **up** means more value per play: EPA per play counts the quarterback's dropbacks (passes, sacks, scrambles), his designed runs, and penalties on those plays. Bigger dots mean more plays. The dashed red lines are the averages of the 33 qualifying quarterbacks (at least 200 plays), and the gray line is the trend across all of them. Hover over a dot for the exact numbers.
 
 ```{ojs}
 //| echo: false
 qbs = [
-  {qb: "B.Purdy", team: "SF", plays: 437, cpoe: 6.9, epa: 0.317, color: "#AA0000"},
+  {qb: "B.Purdy", team: "SF", plays: 476, cpoe: 6.7, epa: 0.309, color: "#AA0000"},
   {qb: "D.Prescott", team: "DAL", plays: 575, cpoe: 1.4, epa: 0.196, color: "#002244"},
   {qb: "J.Burrow", team: "CIN", plays: 570, cpoe: 7.6, epa: 0.195, color: "#FB4F14"},
   {qb: "J.Goff", team: "DET", plays: 500, cpoe: 1.2, epa: 0.187, color: "#0076B6"},
-  {qb: "J.Allen", team: "BUF", plays: 533, cpoe: 1.1, epa: 0.167, color: "#00338D"},
+  {qb: "J.Allen", team: "BUF", plays: 572, cpoe: 1.2, epa: 0.182, color: "#00338D"},
   {qb: "P.Mahomes", team: "KC", plays: 512, cpoe: 1.2, epa: 0.156, color: "#E31837"},
-  {qb: "T.Lawrence", team: "JAX", plays: 445, cpoe: 2.2, epa: 0.149, color: "#006778"},
   {qb: "C.Stroud", team: "HOU", plays: 576, cpoe: 1.1, epa: 0.143, color: "#03202F"},
   {qb: "D.Maye", team: "NE", plays: 351, cpoe: 7.0, epa: 0.142, color: "#002244"},
+  {qb: "T.Lawrence", team: "JAX", plays: 478, cpoe: 2.1, epa: 0.136, color: "#006778"},
+  {qb: "C.Williams", team: "CHI", plays: 449, cpoe: 4.1, epa: 0.136, color: "#0B162A"},
   {qb: "J.Love", team: "GB", plays: 531, cpoe: 0.9, epa: 0.135, color: "#203731"},
-  {qb: "C.Williams", team: "CHI", plays: 398, cpoe: 2.5, epa: 0.119, color: "#0B162A"},
   {qb: "K.Cousins", team: "LV", plays: 570, cpoe: 0.2, epa: 0.106, color: "#000000"},
   {qb: "J.McCarthy", team: "NYG", plays: 287, cpoe: -2.4, epa: 0.090, color: "#0B2265"},
   {qb: "B.Young", team: "CAR", plays: 542, cpoe: 2.0, epa: 0.083, color: "#0085CA"},
+  {qb: "S.Darnold", team: "SEA", plays: 362, cpoe: 1.5, epa: 0.079, color: "#002244"},
   {qb: "M.Stafford", team: "LA", plays: 511, cpoe: -0.1, epa: 0.067, color: "#003594"},
-  {qb: "S.Darnold", team: "SEA", plays: 329, cpoe: 0.5, epa: 0.062, color: "#002244"},
   {qb: "B.Nix", team: "DEN", plays: 526, cpoe: -0.7, epa: 0.056, color: "#002244"},
   {qb: "G.Smith", team: "NYJ", plays: 453, cpoe: 2.7, epa: 0.047, color: "#003F2D"},
   {qb: "C.Ward", team: "TEN", plays: 516, cpoe: 1.9, epa: 0.023, color: "#4495D2"},
@@ -40,12 +40,13 @@ qbs = [
   {qb: "A.Rodgers", team: "PIT", plays: 427, cpoe: -1.6, epa: -0.027, color: "#000000"},
   {qb: "M.Penix", team: "ATL", plays: 326, cpoe: -5.5, epa: -0.028, color: "#A71930"},
   {qb: "K.Murray", team: "MIN", plays: 203, cpoe: 2.0, epa: -0.038, color: "#4F2683"},
-  {qb: "J.Herbert", team: "LAC", plays: 458, cpoe: -2.3, epa: -0.056, color: "#007BC7"},
+  {qb: "J.Milton", team: "PHI", plays: 214, cpoe: -5.3, epa: -0.060, color: "#004C54"},
+  {qb: "J.Herbert", team: "LAC", plays: 514, cpoe: -2.4, epa: -0.061, color: "#007BC7"},
   {qb: "K.McCord", team: "MIA", plays: 215, cpoe: -8.3, epa: -0.130, color: "#008E97"},
   {qb: "D.Jones", team: "IND", plays: 421, cpoe: -6.1, epa: -0.151, color: "#002C5F"}
 ]
-avgEpa = 0.064
-avgCpoe = 0.2
+avgEpa = 0.061
+avgCpoe = 0.1
 function qbChart(qbs, width) {
   const height = Math.round(width * 0.72);
   const opts = {
@@ -105,15 +106,15 @@ function qbChart(qbs, width) {
 qbChart(qbs, width)
 ```
 
-**Brock Purdy is in a class of his own.** His +0.317 EPA per play is more than 0.12 clear of second place (Dak Prescott, +0.196), and his +6.9 CPOE is third behind Joe Burrow (+7.6) and Drake Maye (+7.0). He is the only quarterback far above the trend line at the top of the chart.
+**Brock Purdy is in a class of his own.** His +0.309 EPA per play is more than 0.11 clear of second place (Dak Prescott, +0.196), and his +6.7 CPOE is third behind Joe Burrow (+7.6) and Drake Maye (+7.0). He is the only quarterback far above the trend line at the top of the chart.
 
 A few other things stand out:
 
-- **Burrow and Maye** are the two most accurate passers in the league, but Burrow (+0.195) is 0.12 EPA per play behind Purdy and Maye (+0.142) is 0.18 behind.
+- **Burrow and Maye** are the two most accurate passers in the league, but Burrow (+0.195) is 0.11 EPA per play behind Purdy and Maye (+0.142) is 0.17 behind.
 - **The cluster near the top middle** (Prescott, Goff, Allen, Mahomes, Stroud, Love) is only slightly above average in accuracy, between +0.9 and +1.4 CPOE, but all six are well above average in EPA per play.
 - **The two New York Giants quarterbacks**, J.J. McCarthy and Jameis Winston, are well below average in accuracy (−2.4 and −6.4 CPOE). McCarthy is still above average in EPA per play (+0.090), while Winston is below it (+0.022).
 - **Daniel Jones and Kyle McCord** are in the bottom left: well below average in both.
 
 ## How this is computed
 
-Data is nflverse play-by-play (nflfastR), 2026 regular season, Weeks 1-14. EPA uses the same play set as rbsdm.com: every play where the quarterback dropped back or ran, plus penalties on those plays, all downs, all quarters and all game situations. CPOE is the average over his pass attempts. Quarterbacks need at least 200 such plays to appear. The R script that produces the numbers is kept next to this post as `_qb.R`.
+Data is nflverse play-by-play (nflfastR), 2026 regular season, Weeks 1-15 (the three Week 15 games played by December 19, including the 49ers' win at the Chargers). EPA uses the same play set as rbsdm.com: every play where the quarterback dropped back or ran, plus penalties on those plays, all downs, all quarters and all game situations. CPOE is the average over his pass attempts. Quarterbacks need at least 200 such plays to appear. The R script that produces the numbers is kept next to this post as `_qb.R`.

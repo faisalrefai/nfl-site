@@ -1,22 +1,22 @@
 ---
 title: "The 49ers' 2026 defense, game by game"
-description: "An above-average defense by EPA per play, built on run defense and takeaways. Third downs and the pass rush are the weak spots."
+description: "An above-average defense by EPA per play, built on run defense and takeaways. Short-yardage third downs and the pass rush are the weak spots."
 date: 2026-12-04
 home-section: defense
 categories: [49ers, defense, EPA]
 ---
 
-Through thirteen games, the 49ers defense has allowed **−0.031 EPA per play**, **9th best** in the NFL, against a league average of +0.014. The strengths are clear: they rank **5th against the run** (−0.080 EPA per rush), **3rd in takeaways per game** (21 in 13 games) and **7th in red zone TD % allowed** (20 touchdowns on 40 trips).
+Through fourteen games, the 49ers defense has allowed **−0.042 EPA per play**, **8th best** in the NFL, against a league average of +0.014. The strengths are clear: they rank **5th against the run** (−0.093 EPA per rush), **3rd in takeaways per game** (23 in 14 games) and **8th in red zone TD % allowed** (22 touchdowns on 42 trips).
 
-The weak spots are third downs and the pass rush. Opponents convert **41.9%** of their third downs, 21st in the league. Most of that damage comes on 3rd and short, where opponents convert 66.7% of the time, 29th in the NFL. The **6.2% sack rate** ranks 19th, and it comes in bursts: 18 of the 31 sacks came in three games (Miami, and both Seattle games), and four games had none at all. Takeaways are streaky too. Nine of the 21 came in two games, at Seattle and against Las Vegas, and those were also the defense's two best games by EPA. The worst were at Dallas (+0.183) and against Arizona (+0.138).
+The weak spots are third downs and the pass rush. Opponents convert **39.4%** of their third downs, 17th in the league and right at the NFL average. Most of that damage comes on 3rd and short, where opponents convert 62.9% of the time, 23rd in the NFL. The **6.4% sack rate** ranks 20th, and it comes in bursts: 18 of the 35 sacks came in three games (Miami, and both Seattle games), and four games had none at all. Takeaways are streaky too. Nine of the 23 came in two games, at Seattle and against Las Vegas, and those were also the defense's two best games by EPA. The worst were at Dallas (+0.183) and against Arizona (+0.138).
 
-Sunday's 27-12 win over the Rams was one of the defense's better games. It held Los Angeles to −0.093 EPA per play and a 55.5 passer rating, allowed just one conversion on eight third downs, sacked Matthew Stafford four times, forced two takeaways, and kept the Rams out of the end zone on all three red zone trips. That moved the defense back up from 11th to 9th in EPA per play allowed, and from 11th to 7th in red zone TD % allowed.
+Thursday night's 31-21 win at the Chargers was the defense's third-best game of the season by EPA (−0.185 per play). Justin Herbert's passer rating was a respectable 99.7, but Los Angeles converted just one of 13 third downs, the 49ers sacked Herbert four times, and Nick Bosa and Ji'Ayir Brown each recovered a fumble. The two times the Chargers reached the red zone, though, they scored touchdowns. The game moved the defense up from 9th to 8th in EPA per play allowed and from 21st to 17th on third downs, but red zone TD % allowed slipped from 7th to 8th.
 
 ## Game by game
 
 | Week | Opponent | Plays | EPA/play | Success % | Sacks | Sack % | Opp rating | 3rd down % | Red zone TD % | Takeaways |
 |:-----|:---------|------:|---------:|----------:|------:|-------:|-----------:|-----------:|------------:|----------:|
-| **Season** | | **792** | **−0.031** | **43.3%** | **31** | **6.2%** | **86.1** | **41.9%** | **50.0%** | **21** |
+| **Season** | | **856** | **−0.042** | **43.2%** | **35** | **6.4%** | **87.3** | **39.4%** | **52.4%** | **23** |
 | 1  | @LA  | 56 | −0.164 | 46.4% | 0 |  0.0% |  62.8 | 22.2% | 33.3% | 2 |
 | 2  | MIA  | 56 | +0.009 | 39.3% | 4 | 14.8% | 103.0 | 46.7% | 0.0% | 0 |
 | 3  | ARI  | 80 | +0.138 | 55.0% | 2 |  3.8% | 100.1 | 50.0% | 60.0% | 0 |
@@ -30,6 +30,7 @@ Sunday's 27-12 win over the Rams was one of the defense's better games. It held 
 | 12 | SEA  | 61 | −0.070 | 39.3% | 9 | 25.0% |  87.1 | 42.9% | 50.0% | 2 |
 | 13 | @NYG | 55 | +0.075 | 43.6% | 1 |  2.9% |  72.9 | 63.6% | 75.0% | 2 |
 | 14 | LA   | 56 | −0.093 | 41.1% | 4 | 10.5% |  55.5 | 12.5% | 0.0% | 2 |
+| 15 | @LAC | 64 | −0.185 | 42.2% | 4 |  8.3% |  99.7 |  7.7% | 100.0% | 2 |
 
 ```{ojs}
 //| echo: false
@@ -38,7 +39,7 @@ games = [
   {g: "4 DEN", epa: 0.050}, {g: "5 @SEA", epa: -0.358}, {g: "6 WAS", epa: 0.002},
   {g: "7 @ATL", epa: 0.056}, {g: "9 LV", epa: -0.262}, {g: "10 @DAL", epa: 0.183},
   {g: "11 MIN", epa: -0.121}, {g: "12 SEA", epa: -0.070}, {g: "13 @NYG", epa: 0.075},
-  {g: "14 LA", epa: -0.093}
+  {g: "14 LA", epa: -0.093}, {g: "15 @LAC", epa: -0.185}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -53,7 +54,7 @@ Plot.plot({
       tip: true
     }),
     Plot.ruleY([0.014], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: "14 LA", y: 0.014}], {x: "x", y: "y", text: () => "NFL average +0.014", dy: -8, textAnchor: "end"}),
+    Plot.text([{x: "15 @LAC", y: 0.014}], {x: "x", y: "y", text: () => "NFL average +0.014", dy: -8, textAnchor: "end"}),
     Plot.ruleY([0])
   ]
 })
@@ -63,13 +64,13 @@ Plot.plot({
 
 | Metric | 49ers | NFL average | 49ers' rank (of 32) |
 |:-------|------:|------------:|--------------------:|
-| EPA/play allowed              | −0.031 | +0.014 | 9th  |
-| Success rate allowed          | 43.3%  | 44.3%  | 13th |
-| Sack rate                     | 6.2%   | 6.9%   | 19th |
-| Opponent passer rating        | 86.1   | 91.6   | 12th |
-| 3rd-down conversion % allowed | 41.9%  | 39.5%  | 21st |
-| Red zone TD % allowed         | 50.0%  | 59.2%  | 7th  |
-| Takeaways per game            | 1.62   | 1.18   | 3rd  |
+| EPA/play allowed              | −0.042 | +0.014 | 8th  |
+| Success rate allowed          | 43.2%  | 44.3%  | 13th |
+| Sack rate                     | 6.4%   | 6.9%   | 20th |
+| Opponent passer rating        | 87.3   | 91.8   | 11th |
+| 3rd-down conversion % allowed | 39.4%  | 39.5%  | 17th |
+| Red zone TD % allowed         | 52.4%  | 59.2%  | 8th  |
+| Takeaways per game            | 1.64   | 1.18   | 3rd  |
 
 Rank 1 is the best defense: the lowest number for everything that's "allowed", and the highest for sack rate and takeaways. The NFL average pools every play and drive in the league and computes the metric once.
 
@@ -80,13 +81,13 @@ Best defense at the top. The 49ers are in red; the dashed line is the NFL averag
 ```{ojs}
 //| echo: false
 teams = [
-  {team: "SEA", epa: -0.088}, {team: "KC", epa: -0.085}, {team: "JAX", epa: -0.082}, {team: "MIN", epa: -0.080},
-  {team: "LA", epa: -0.065}, {team: "CHI", epa: -0.051}, {team: "PIT", epa: -0.049}, {team: "TB", epa: -0.045},
-  {team: "SF", epa: -0.031}, {team: "CLE", epa: -0.024}, {team: "DEN", epa: -0.023}, {team: "GB", epa: -0.009},
-  {team: "BUF", epa: 0.002}, {team: "CIN", epa: 0.004}, {team: "HOU", epa: 0.009}, {team: "NE", epa: 0.016},
-  {team: "WAS", epa: 0.019}, {team: "IND", epa: 0.026}, {team: "NYG", epa: 0.028}, {team: "BAL", epa: 0.032},
+  {team: "JAX", epa: -0.097}, {team: "KC", epa: -0.085}, {team: "MIN", epa: -0.080}, {team: "SEA", epa: -0.075},
+  {team: "LA", epa: -0.065}, {team: "PIT", epa: -0.046}, {team: "TB", epa: -0.045}, {team: "SF", epa: -0.042},
+  {team: "CHI", epa: -0.029}, {team: "CLE", epa: -0.024}, {team: "DEN", epa: -0.023}, {team: "GB", epa: -0.009},
+  {team: "CIN", epa: 0.004}, {team: "HOU", epa: 0.009}, {team: "NE", epa: 0.016}, {team: "WAS", epa: 0.019},
+  {team: "BUF", epa: 0.019}, {team: "IND", epa: 0.026}, {team: "NYG", epa: 0.028}, {team: "BAL", epa: 0.032},
   {team: "CAR", epa: 0.041}, {team: "ATL", epa: 0.042}, {team: "NYJ", epa: 0.043}, {team: "DET", epa: 0.045},
-  {team: "LAC", epa: 0.048}, {team: "NO", epa: 0.067}, {team: "MIA", epa: 0.072}, {team: "PHI", epa: 0.077},
+  {team: "LAC", epa: 0.053}, {team: "NO", epa: 0.067}, {team: "MIA", epa: 0.072}, {team: "PHI", epa: 0.083},
   {team: "ARI", epa: 0.102}, {team: "LV", epa: 0.106}, {team: "DAL", epa: 0.120}, {team: "TEN", epa: 0.125}
 ]
 Plot.plot({
@@ -102,7 +103,7 @@ Plot.plot({
       tip: true
     }),
     Plot.ruleX([0.014], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: 0.014, y: "SEA"}], {x: "x", y: "y", text: () => "NFL avg +0.014", dx: 6, textAnchor: "start"}),
+    Plot.text([{x: 0.014, y: "JAX"}], {x: "x", y: "y", text: () => "NFL avg +0.014", dx: 6, textAnchor: "start"}),
     Plot.ruleX([0])
   ]
 })
@@ -112,17 +113,17 @@ Plot.plot({
 
 | 3rd and… (yards to go) | Conv/att | 49ers | NFL average | 49ers' rank (of 32) |
 |:------------------------------|---------:|------:|------:|-------:|
-| **All 3rd downs**                  | **70/167** | **41.9%** | **39.5%** | **21st** |
-| Short (1-4)      | 38/57      | 66.7%     | 57.9%     | 29th     |
-| Medium (5-7)     | 16/41      | 39.0%     | 40.2%     | 16th     |
-| Long (8-10)      | 8/33       | 24.2%     | 27.5%     | 10th     |
-| Very long (11+)  | 8/36       | 22.2%     | 17.0%     | 22nd     |
+| **All 3rd downs**                  | **71/180** | **39.4%** | **39.5%** | **17th** |
+| Short (1-4)      | 39/62      | 62.9%     | 57.7%     | 23rd     |
+| Medium (5-7)     | 16/43      | 37.2%     | 40.3%     | 14th     |
+| Long (8-10)      | 8/36       | 22.2%     | 28.0%     | 8th      |
+| Very long (11+)  | 8/39       | 20.5%     | 16.9%     | 20th     |
 
-The defense is at its best on 3rd and long, 10th in the league, and at its worst on 3rd and short, where it ranks 29th. Opponents also convert more often than usual on 3rd and 11 or more, though that's only 8 conversions on 36 tries. Rank 1 is the lowest conversion rate allowed.
+The defense is at its best on 3rd and long, 8th in the league, and at its worst on 3rd and short, where it ranks 23rd. Opponents also convert more often than usual on 3rd and 11 or more, though that's only 8 conversions on 39 tries. Rank 1 is the lowest conversion rate allowed.
 
 ## Notes
 
-- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 14 (the 49ers' win over the Rams on December 13). League comparisons include every game nflverse had posted by then. The 49ers had their bye in Week 8.
+- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through the 49ers' Week 15 game (their win at the Chargers on Thursday, December 17). League comparisons include every game nflverse had posted through Saturday, December 19, so most teams have played 13 games and a few have played 14. The 49ers had their bye in Week 8.
 - Plays are opponent pass and run plays, including sacks and scrambles. Two-point tries and plays wiped out by penalties are left out.
 - A 3rd down counts as converted if the offense gained a first down or scored, including through a defensive penalty. Distance is yards to go before the snap.
 - Success rate is the share of plays where the offense gained positive EPA.
