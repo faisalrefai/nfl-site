@@ -1,0 +1,113 @@
+/* 49ers red and gold, site-wide */
+:root {
+  --niners-red: #AA0000;
+  --niners-red-dark: #7A0000;
+  --niners-gold: #B3995D;
+  --gold-tint: rgba(179, 153, 93, 0.18);
+  --gold-hover: rgba(179, 153, 93, 0.38);
+}
+
+/* Title banner */
+#title-block-header .quarto-title-banner,
+#title-block-header {
+  background: linear-gradient(135deg, var(--niners-red) 0%, var(--niners-red-dark) 100%);
+  color: #fff;
+}
+#title-block-header {
+  border-bottom: 6px solid var(--niners-gold);
+  padding: 1.5rem 1rem 1rem;
+  margin-bottom: 1.5rem;
+}
+#title-block-header h1.title,
+#title-block-header .description,
+#title-block-header .quarto-title-meta-heading,
+#title-block-header .quarto-title-meta-contents { color: #fff; }
+#title-block-header .quarto-title-meta { background: transparent !important; }
+#title-block-header .quarto-category {
+  color: var(--niners-gold) !important;
+  border-color: var(--niners-gold) !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+/* Section headings */
+main h2 {
+  color: var(--niners-red);
+  border-bottom: 3px solid var(--niners-gold);
+  padding-bottom: 0.25rem;
+}
+body.quarto-dark main h2 { color: #ff6b6b; }
+
+/* Tables */
+main table.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--niners-gold);
+  border-radius: 8px;
+  overflow: hidden;
+}
+main table.table thead th {
+  background: var(--niners-red);
+  color: #fff;
+  border-bottom: 3px solid var(--niners-gold) !important;
+}
+main table.table tbody tr td { transition: background-color 0.15s ease; }
+main table.table tbody tr:hover td {
+  background-color: var(--gold-hover) !important;
+  cursor: default;
+}
+/* Season total row in the game table */
+#game-by-game table.table tbody tr:first-child td {
+  background-color: var(--gold-tint);
+  border-bottom: 2px solid var(--niners-gold);
+}
+#game-by-game table.table tbody tr:first-child:hover td { background-color: var(--gold-hover) !important; }
+
+/* Links and TOC accents */
+main a { color: var(--niners-red); }
+body.quarto-dark main a { color: var(--niners-gold); }
+#TOC .nav-link.active, #TOC .nav-link:hover { color: var(--niners-red); border-left-color: var(--niners-red); }
+body.quarto-dark #TOC .nav-link.active, body.quarto-dark #TOC .nav-link:hover { color: var(--niners-gold); border-left-color: var(--niners-gold); }
+#title-block-header .quarto-category a { color: inherit !important; }
+
+/* Navbar */
+.navbar {
+  background: var(--niners-red) !important;
+  border-bottom: 4px solid var(--niners-gold);
+}
+.navbar .navbar-title, .navbar .nav-link, .navbar .quarto-color-scheme-toggle,
+.navbar .aa-DetachedSearchButtonIcon, .navbar .bi { color: #fff !important; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--niners-gold) !important; }
+.navbar-brand img.navbar-logo, .navbar-logo { max-height: 34px; height: 34px; width: auto; }
+
+/* Home page logo */
+.home-logo { display: block; width: 360px; max-width: 80%; height: auto; margin: 0 auto 1.5rem; }
+
+/* Post listing on the home page */
+.quarto-listing-category .category.active, .quarto-listing-category .category:hover { color: var(--niners-red); }
+body.quarto-dark .quarto-listing-category .category.active, body.quarto-dark .quarto-listing-category .category:hover { color: var(--niners-gold); }
+.quarto-post .listing-title a, .quarto-post .listing-title { color: var(--niners-red); }
+body.quarto-dark .quarto-post .listing-title a, body.quarto-dark .quarto-post .listing-title { color: var(--niners-gold); }
+.quarto-post { border-left: 4px solid var(--niners-gold); padding-left: 1rem; }
+
+/* Fixes: navbar icons, listing text colors */
+.navbar .quarto-color-scheme-toggle, .navbar .quarto-color-scheme-toggle .bi::before,
+.navbar #quarto-search .aa-DetachedSearchButton, .navbar #quarto-search .aa-SubmitIcon,
+.navbar #quarto-search svg { color: #fff !important; fill: #fff !important; opacity: 1 !important; }
+.navbar .quarto-color-scheme-toggle .bi::before { filter: brightness(0) invert(1); }
+.quarto-post a, body.quarto-dark .quarto-post a { color: inherit; }
+.quarto-post .listing-title a { color: var(--niners-red); }
+body.quarto-dark .quarto-post .listing-title a { color: var(--niners-gold); }
+
+/* Home page sections: no date column, just title + description */
+.quarto-listing-default .quarto-post { grid-template-columns: 1fr !important; }
+.quarto-listing-default .quarto-post .metadata { display: none !important; }
+/* Show "Coming soon." under a section that has no posts yet */
+.quarto-listing .list:not(:has(.quarto-post)) + .listing-no-matching {
+  display: block !important;
+  font-style: italic;
+  color: #6c757d;
+}
+
+/* Post pages: show only "Last updated", not the original publish date */
+#title-block-header .quarto-title-meta > div:has(> .quarto-title-meta-contents > p.date) { display: none; }
