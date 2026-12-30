@@ -1,12 +1,12 @@
 ---
 title: "EPA per play, all 32 offenses"
-description: "Every NFL offense ranked by EPA per play through Week 15 of 2026. The 49ers lead the league by a wide margin."
+description: "Every NFL offense ranked by EPA per play through Week 16 of 2026. The 49ers lead the league by a wide margin."
 date: 2026-12-15
 home-section: nfl
 categories: [offense, EPA]
 ---
 
-Every NFL offense ranked by expected points added (EPA) per play, through the games of Week 15 played so far (December 19) in the 2026 regular season. Best offense at the top. Each bar is in the team's primary color, and the dashed line is the NFL average (+0.014). Hover over a bar for the exact number and rank.
+Every NFL offense ranked by expected points added (EPA) per play, through Week 16 of the 2026 regular season. Best offense at the top. Each bar is in the team's primary color, and the dashed line is the NFL average (+0.009). Hover over a bar for the exact number and rank.
 
 ```{ojs}
 //| echo: false
@@ -24,14 +24,14 @@ teamColors = ({
 ```{ojs}
 //| echo: false
 teams = [
-  {team: "SF", epa: 0.185}, {team: "DET", epa: 0.128}, {team: "BUF", epa: 0.127}, {team: "KC", epa: 0.115},
-  {team: "DAL", epa: 0.113}, {team: "CIN", epa: 0.100}, {team: "JAX", epa: 0.083}, {team: "CAR", epa: 0.082},
-  {team: "LA", epa: 0.056}, {team: "CHI", epa: 0.052}, {team: "HOU", epa: 0.039}, {team: "GB", epa: 0.026},
-  {team: "SEA", epa: 0.025}, {team: "NE", epa: 0.014}, {team: "BAL", epa: 0.002}, {team: "WAS", epa: 0.002},
-  {team: "NYG", epa: 0.000}, {team: "NYJ", epa: -0.003}, {team: "DEN", epa: -0.008}, {team: "LV", epa: -0.012},
-  {team: "CLE", epa: -0.016}, {team: "TEN", epa: -0.021}, {team: "TB", epa: -0.030}, {team: "NO", epa: -0.035},
-  {team: "PIT", epa: -0.038}, {team: "ARI", epa: -0.052}, {team: "MIN", epa: -0.063}, {team: "IND", epa: -0.080},
-  {team: "ATL", epa: -0.082}, {team: "PHI", epa: -0.084}, {team: "MIA", epa: -0.090}, {team: "LAC", epa: -0.116}
+  {team: "SF", epa: 0.156}, {team: "BUF", epa: 0.128}, {team: "DET", epa: 0.111}, {team: "DAL", epa: 0.107},
+  {team: "CIN", epa: 0.101}, {team: "KC", epa: 0.091}, {team: "CAR", epa: 0.083}, {team: "JAX", epa: 0.065},
+  {team: "LA", epa: 0.056}, {team: "CHI", epa: 0.048}, {team: "GB", epa: 0.042}, {team: "SEA", epa: 0.026},
+  {team: "NYJ", epa: 0.017}, {team: "HOU", epa: 0.009}, {team: "WAS", epa: 0.006}, {team: "DEN", epa: 0.004},
+  {team: "NYG", epa: 0.002}, {team: "NE", epa: 0.002}, {team: "LV", epa: -0.004}, {team: "NO", epa: -0.012},
+  {team: "BAL", epa: -0.024}, {team: "TEN", epa: -0.025}, {team: "CLE", epa: -0.029}, {team: "TB", epa: -0.029},
+  {team: "MIN", epa: -0.066}, {team: "PIT", epa: -0.070}, {team: "ARI", epa: -0.074}, {team: "IND", epa: -0.084},
+  {team: "ATL", epa: -0.084}, {team: "MIA", epa: -0.095}, {team: "PHI", epa: -0.095}, {team: "LAC", epa: -0.105}
 ]
 Plot.plot({
   marginLeft: 50,
@@ -46,17 +46,17 @@ Plot.plot({
       title: d => `${d.team}: ${(d.epa > 0 ? "+" : d.epa < 0 ? "−" : "") + Math.abs(d.epa).toFixed(3)} EPA/play (rank ${teams.indexOf(d) + 1})`,
       tip: true
     }),
-    Plot.ruleX([0.014], {stroke: "currentColor", strokeDasharray: "4,4"}),
-    Plot.text([{x: 0.014, y: "LAC"}], {x: "x", y: "y", text: () => "NFL avg +0.014", dx: 6, textAnchor: "start"}),
+    Plot.ruleX([0.009], {stroke: "currentColor", strokeDasharray: "4,4"}),
+    Plot.text([{x: 0.009, y: "LAC"}], {x: "x", y: "y", text: () => "NFL avg +0.009", dx: 6, textAnchor: "start"}),
     Plot.ruleX([0])
   ]
 })
 ```
 
-The 49ers lead at +0.185, well clear of Detroit (+0.128) and Buffalo (+0.127). Thirteen offenses beat the league average, New England sits right on it, and the Chargers are last at −0.116. For more on the 49ers' offense, see [Team Offense Metrics](../2026-12-15-49ers-team-offense/index.qmd).
+The 49ers lead at +0.156 despite their worst game of the season at Kansas City, ahead of Buffalo (+0.128) and Detroit (+0.111). Thirteen offenses beat the league average, Houston (+0.009) sits right on it, and the Chargers are last at −0.105. For more on the 49ers' offense, see [Team Offense Metrics](../2026-12-15-49ers-team-offense/index.qmd).
 
 ## Notes
 
-- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through December 19: all of Weeks 1-14 plus the three Week 15 games played by then, so a few teams have played one more game than the rest.
+- Data: nflverse play-by-play (nflfastR) for the 2026 regular season through Week 16, every game.
 - Plays are pass and run plays, including sacks and scrambles. Two-point tries and plays wiped out by penalties are left out.
 - The numbers come from the R script `_offense.R` in the Team Offense Metrics post folder, which prints them at the end ("ojs teams").
